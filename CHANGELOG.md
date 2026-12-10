@@ -2,6 +2,22 @@
 
 ---
 
+## 1.12.2 (build 84) — 2026-12-10
+
+### Added
+
+- Added Iranian Ethnic Clothing Day (6 Farvardin) and International Civil Aviation Day (December 7) to the observance calendar.
+
+### Modified
+
+- No modifications.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.12.1 (build 83) — 2026-12-10
 
 ### Added

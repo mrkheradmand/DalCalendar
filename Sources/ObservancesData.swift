@@ -1,6 +1,6 @@
 // Generated from developer_docs/iranian_observances_1406.xlsx by scripts/import_observances.py.
 // Do not edit by hand; edit the spreadsheet and re-run: python3 scripts/import_observances.py
-// Imported entries: 133 (cultural: 77, religious: 49, professions: 1, international: 6)
+// Imported entries: 135 (cultural: 78, religious: 49, professions: 1, international: 7)
 
 enum ObservanceSchedule: Equatable {
     case solar(month: Int, day: Int)
@@ -27,6 +27,7 @@ let importedObservances: [ObservanceRecord] = [
     ObservanceRecord(schedule: .solar(month: 1, day: 4), fa: "عید نوروز", en: "Nowruz (Day 4)", category: .cultural, holiday: true),
     ObservanceRecord(schedule: .solar(month: 1, day: 6), fa: "زادروز زرتشت پیامبر", en: "Birth of Zoroaster", category: .cultural, holiday: false),
     ObservanceRecord(schedule: .lunar(month: 10, day: 17), fa: "روز فرهنگ پهلوانی و ورزش زورخانه‌ای", en: "Pahlevani & Zoorkhaneh Culture Day", category: .cultural, holiday: false),
+    ObservanceRecord(schedule: .solar(month: 1, day: 6), fa: "روز لباس اقوام ایران", en: "Iranian Ethnic Clothing Day", category: .cultural, holiday: false),
     ObservanceRecord(schedule: .solar(month: 1, day: 7), fa: "روز هنرهای نمایشی", en: "Performing Arts Day", category: .cultural, holiday: false),
     ObservanceRecord(schedule: .solar(month: 1, day: 12), fa: "روز جمهوری اسلامی ایران", en: "Islamic Republic Day", category: .cultural, holiday: true),
     ObservanceRecord(schedule: .solar(month: 1, day: 13), fa: "روز طبیعت (سیزده‌به‌در)", en: "Nature Day (Sizdah Bedar)", category: .cultural, holiday: true),
@@ -111,6 +112,7 @@ let importedObservances: [ObservanceRecord] = [
     ObservanceRecord(schedule: .solar(month: 9, day: 9), fa: "آذرروز، جشن آذرگان", en: "Azargan Festival", category: .cultural, holiday: false),
     ObservanceRecord(schedule: .lunar(month: 7, day: 3), fa: "شهادت امام علی‌النقی الهادی (ع)", en: "Martyrdom of Imam Ali al-Hadi", category: .religious, holiday: false),
     ObservanceRecord(schedule: .solar(month: 9, day: 16), fa: "روز دانشجو", en: "University Students' Day", category: .cultural, holiday: false),
+    ObservanceRecord(schedule: .gregorian(month: 12, day: 7), fa: "روز جهانی هواپیمایی", en: "International Civil Aviation Day", category: .international, holiday: false),
     ObservanceRecord(schedule: .lunar(month: 7, day: 10), fa: "ولادت امام محمد تقی «جوادالائمه» (ع) و روز پسر", en: "Birth of Imam Jawad & Boys' Day", category: .religious, holiday: false),
     ObservanceRecord(schedule: .lunar(month: 7, day: 13), fa: "ولادت امام علی (ع) و روز پدر · آغاز ایام‌البیض (اعتکاف)", en: "Birth of Imam Ali & Father's Day", category: .religious, holiday: true),
     ObservanceRecord(schedule: .lunar(month: 7, day: 15), fa: "ارتحال حضرت زینب (س) · تغییر قبلهٔ مسلمین", en: "Death of Zaynab · Change of Qibla", category: .religious, holiday: false),

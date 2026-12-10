@@ -5,8 +5,8 @@
 <key>CFBundleName</key><string>DalCalendar</string>
 <key>CFBundleExecutable</key><string>DalCalendar</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>83</string>
-<key>CFBundleShortVersionString</key><string>1.12.1</string>
+<key>CFBundleVersion</key><string>84</string>
+<key>CFBundleShortVersionString</key><string>1.12.2</string>
 <key>LSMinimumSystemVersion</key><string>27.0</string>
 <key>LSUIElement</key><true/>
 <key>CFBundleDisplayName</key><string>DalCalendar</string>
