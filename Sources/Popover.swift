@@ -285,25 +285,35 @@ struct CalendarPanel: View {
     func cell(_ day: CivilDay) -> some View {
         let p = day.parts(.persian), red = p.weekday == 6 || occasions(day).contains { $0.holiday }
         let active = selected == day
+        let inMonth = day.parts(primary).month == selected.parts(primary).month
+        let gridScheme: ColorScheme = opt.darkMonthGrid ? .dark : colorScheme
         let todayColor = Color(red:0.98,green:0.83,blue:0.40)
         let persianColor: Color = red ? .red : .primary
         let gcolor: Color = regionalHolidays(day,regions:opt.regions).isEmpty ? .primary : .red
         let summary = AgendaIndicatorSummary(agenda.instances(day,opt.zone))
         return Button { selected = day } label:{
             ZStack {
-                if active {
-                    let gridDark = opt.darkMonthGrid || colorScheme == .dark
+                if active && (day != today || !opt.crossOutPastDays) {
+                    let gridDark = gridScheme == .dark
                     Circle().fill(day == today
                                   ? todayColor.opacity(gridDark ? 0.28 : 0.67)
                                   : Color.primary.opacity(gridDark ? 0.16 : 0.105))
                         .frame(width:44,height:44)
                 }
-                else if day == today {
+                else if day == today && !opt.crossOutPastDays {
                     Circle().strokeBorder(todayColor,lineWidth:1).frame(width:44,height:44)
                 }
                 VStack(spacing:-3) {
                     Text(opt.persianPrimary ? digits(p.day!) : String(day.day))
                         .font(vaz(18)).foregroundStyle(opt.persianPrimary ? persianColor : gcolor)
+                        .overlay {
+                            if opt.crossOutPastDays && inMonth && day < today {
+                                PassedDayStrikeShape()
+                                    .stroke(opt.countdownColor.color(in:gridScheme),style:StrokeStyle(lineWidth:2,lineCap:.round,lineJoin:.round))
+                                    .padding(.horizontal,-3).padding(.vertical,1)
+                                    .allowsHitTesting(false).accessibilityHidden(true)
+                            }
+                        }
                     if opt.secondary {
                         Text(opt.persianPrimary ? String(day.day) : digits(p.day!))
                             .font(vaz(9)).foregroundStyle((opt.persianPrimary ? gcolor : persianColor).opacity((opt.persianPrimary ? gcolor : persianColor) == .red ? 1 : 0.60))
@@ -320,7 +330,7 @@ struct CalendarPanel: View {
                     }.offset(y:19).accessibilityHidden(true)
                 }
             }.frame(maxWidth:.infinity).frame(height:43).contentShape(Rectangle())
-        }.buttonStyle(.plain).opacity(day.parts(primary).month == selected.parts(primary).month ? 1 : 0.30)
+        }.buttonStyle(.plain).opacity(inMonth ? 1 : 0.30)
             .accessibilityLabel(day.iso + " · " + digits(p.day!) + " " + heading(day,.persian))
             .accessibilityValue(summary.total == 0 ? "" : opt.t("\(digits(summary.total)) مورد","\(summary.total) agenda items"))
             .accessibilityAddTraits(active ? .isSelected : [])

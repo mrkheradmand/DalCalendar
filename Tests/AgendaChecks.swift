@@ -20,6 +20,7 @@ import Foundation
         options.darkCountdownCard = true
         options.darkMonthGrid = true
         options.keepPopupOpen = false
+        options.crossOutPastDays = true
         options.timeZoneID = "America/New_York"
         precondition(options.zone.identifier == "America/New_York")
         precondition(Set(StandardTimeZone.all.map(\.id)).count == StandardTimeZone.all.count)
@@ -39,6 +40,8 @@ import Foundation
         precondition(backup.darkMonthGrid == true)
         precondition(Options(checkpoint:true).keepPopupOpen == true)
         precondition(backup.keepPopupOpen == false)
+        precondition(!Options(checkpoint:true).crossOutPastDays)
+        precondition(backup.crossOutPastDays == true)
         precondition(Options(checkpoint:true).timeZoneID == StandardTimeZone.systemID)
         precondition(backup.timeZoneID == "America/New_York" && backup.tehran == false)
         var legacyJSON = try JSONSerialization.jsonObject(with:json) as! [String:Any]
@@ -47,6 +50,7 @@ import Foundation
         legacyJSON.removeValue(forKey:"darkCountdownCard")
         legacyJSON.removeValue(forKey:"darkMonthGrid")
         legacyJSON.removeValue(forKey:"keepPopupOpen")
+        legacyJSON.removeValue(forKey:"crossOutPastDays")
         legacyJSON.removeValue(forKey:"timeZoneID")
         legacyJSON["tehran"] = true
         let legacy = try JSONDecoder().decode(LocalBackup.self,from:JSONSerialization.data(withJSONObject:legacyJSON))
@@ -56,9 +60,15 @@ import Foundation
         precondition(legacy.darkCountdownCard == nil)
         precondition(legacy.darkMonthGrid == nil)
         precondition(legacy.keepPopupOpen == nil)
+        precondition(legacy.crossOutPastDays == nil)
         precondition(legacy.timeZoneID == nil)
         let migratedOptions = Options(checkpoint:true)
         legacy.apply(to:migratedOptions)
+        precondition(!migratedOptions.crossOutPastDays)
+        backup.apply(to:migratedOptions)
+        precondition(migratedOptions.crossOutPastDays)
+        legacy.apply(to:migratedOptions)
+        precondition(migratedOptions.crossOutPastDays)
         precondition(migratedOptions.timeZoneID == "Asia/Tehran" && migratedOptions.zone.identifier == "Asia/Tehran")
         var invalidZoneJSON = legacyJSON
         invalidZoneJSON["timeZoneID"] = "Mars/Olympus_Mons"

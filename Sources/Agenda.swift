@@ -182,6 +182,7 @@ struct StandardTimeZone: Identifiable, Hashable {
     @Published var darkCountdownCard: Bool { didSet { save(darkCountdownCard,"darkCountdownCard") } }
     @Published var darkMonthGrid: Bool { didSet { save(darkMonthGrid,"darkMonthGrid") } }
     @Published var keepPopupOpen: Bool { didSet { save(keepPopupOpen,"keepPopupOpen") } }
+    @Published var crossOutPastDays: Bool { didSet { save(crossOutPastDays,"crossOutPastDays") } }
     @Published var secondary: Bool { didSet { save(secondary,"secondary") } }
     @Published var timeZoneID: String {
         didSet {
@@ -239,6 +240,7 @@ struct StandardTimeZone: Identifiable, Hashable {
         darkCountdownCard = !checkpoint && d.bool(forKey:"darkCountdownCard")
         darkMonthGrid = !checkpoint && d.bool(forKey:"darkMonthGrid")
         keepPopupOpen = checkpoint || (d.object(forKey:"keepPopupOpen") as? Bool ?? true)
+        crossOutPastDays = !checkpoint && d.bool(forKey:"crossOutPastDays")
         secondary = checkpoint || (d.object(forKey:"secondary") as? Bool ?? true)
         if checkpoint {
             timeZoneID = StandardTimeZone.systemID
@@ -336,6 +338,7 @@ struct LocalBackup: Codable {
     let darkCountdownCard: Bool?
     let darkMonthGrid: Bool?
     let keepPopupOpen: Bool?
+    let crossOutPastDays: Bool?
     let timeZoneID: String?
     let weatherEnabled: Bool?
     let weatherCity: WeatherCity?
@@ -360,6 +363,7 @@ struct LocalBackup: Codable {
         darkCountdownCard = o.darkCountdownCard
         darkMonthGrid = o.darkMonthGrid
         keepPopupOpen = o.keepPopupOpen
+        crossOutPastDays = o.crossOutPastDays
         timeZoneID = o.timeZoneID
         weatherEnabled = o.weatherEnabled
         weatherCity = o.weatherCity
@@ -397,6 +401,7 @@ struct LocalBackup: Codable {
         if let darkCountdownCard { o.darkCountdownCard = darkCountdownCard }
         if let darkMonthGrid { o.darkMonthGrid = darkMonthGrid }
         if let keepPopupOpen { o.keepPopupOpen = keepPopupOpen }
+        if let crossOutPastDays { o.crossOutPastDays = crossOutPastDays }
         if let weatherEnabled { o.weatherEnabled = weatherEnabled }
         if let weatherCity, weatherCity.isValidCoordinate { o.weatherCity = weatherCity }
         if let weatherProvider { o.weatherProvider = weatherProvider }

@@ -2,6 +2,22 @@
 
 ---
 
+## 1.13.0 (build 85) — 2026-12-11
+
+### Added
+
+- **Cross out past days** in **Settings → General → Calendar popup**. The menu bar month grid uses the Full Month (Crossed Days) widget’s curved stroke on past dates in the displayed month and hides today’s yellow circle while the setting is on.
+
+### Modified
+
+- Included the popup setting in local settings backups.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.12.2 (build 84) — 2026-12-10
 
 ### Added

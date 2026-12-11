@@ -71,6 +71,7 @@ widget_shared=(
     Sources/CalendarModel.swift
     Sources/ObservancesData.swift
     Sources/CountdownColor.swift
+    Sources/PassedDayStrikeShape.swift
     Sources/WidgetSnapshot.swift
 )
 widget_sources=(WidgetSources/*.swift)

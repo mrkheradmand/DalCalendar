@@ -8,7 +8,7 @@ See what’s on today, plan a recurring task, or convert a date without opening 
 
 *Product mockup based on the DalCalendar interface.*
 
-**Version 1.12.2 · build 84**
+**Version 1.13.0 · build 85**
 
 Requires **macOS 27 or later** on an **Apple silicon Mac**.
 
@@ -26,6 +26,7 @@ The disk image also includes [the installation note](Install.txt), which has a T
 
 ## Get started
 
+- **Cross out past days.** In **Settings → General → Calendar popup**, turn on **Cross out past days** to mark past dates in the displayed month and hide today’s yellow circle in the menu bar popup. This setting is off by default.
 - **Open and close the popup.** Left-click the menu-bar date to open the translucent calendar popup. By default, clicking elsewhere on the desktop leaves the popup open; click the menu-bar date again or press **Esc** to close it. Prefer auto-dismiss? Turn off **Keep popup open when clicking outside** in **Settings → General**.
 - **Quick menus.** Right-click (or Control-click) the menu-bar date—or click the **menu button** in the top-right corner of the calendar header—for **New Task or Event**, **Convert Date**, **Settings** (`⌘,`), **Check for Updates** / **Update Available**, **About**, and **Quit** (`⌘Q`).
 - **Add on a specific day.** Select any day in the calendar grid and click **+** to create a task or event for that date.

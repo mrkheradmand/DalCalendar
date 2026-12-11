@@ -1357,6 +1357,7 @@ struct Preferences: View {
                     .font(vaz(12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal:false,vertical:true)
+                Toggle(opt.t("خط زدن روزهای گذشته","Cross out past days"),isOn:$opt.crossOutPastDays)
             }
             SettingsGroup(opt.t("راه‌اندازی","Startup")) {
                 Toggle(opt.t("اجرا هنگام ورود به مک","Open DalCalendar at login"),isOn:Binding(

@@ -11,7 +11,7 @@ run_widget_render_checks() {
     widget_views=(WidgetSources/*.swift)
     widget_views=("${(@)widget_views:#WidgetSources/DalCalendarWidgetBundle.swift}")
     "$compiler[@]" -D DAL_WIDGET_EXTENSION -framework WidgetKit -framework SwiftUI -framework AppIntents \
-        Sources/CalendarModel.swift Sources/ObservancesData.swift Sources/CountdownColor.swift Sources/WidgetSnapshot.swift \
+        Sources/CalendarModel.swift Sources/ObservancesData.swift Sources/CountdownColor.swift Sources/PassedDayStrikeShape.swift Sources/WidgetSnapshot.swift \
         "$widget_views[@]" Tests/WidgetRenderChecks.swift -o build/WidgetRenderChecks
     build/WidgetRenderChecks "$@"
 }
