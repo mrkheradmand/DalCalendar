@@ -388,6 +388,7 @@ export function installDalBridgeIfNeeded(): void {
 
     checkForUpdates: async () => {
       try {
+        const { appVersion } = await rpc<{ appVersion: string }>('getHostInfo');
         const r = await fetch('https://api.github.com/repos/mrkheradmand/DalCalendar/releases/latest', {
           headers: { Accept: 'application/vnd.github+json' },
         });
@@ -395,9 +396,9 @@ export function installDalBridgeIfNeeded(): void {
         const json = (await r.json()) as { tag_name?: string; html_url?: string };
         const tag = (json.tag_name ?? '').replace(/^v/i, '');
         const url = json.html_url ?? 'https://github.com/mrkheradmand/DalCalendar/releases';
-        const available = Boolean(tag && tag !== '1.12.1');
+        const available = Boolean(tag && tag !== appVersion);
         if (available) void rpc('openExternal', { url });
-        return { status: available ? 'available' : 'current', latestVersion: tag || '1.12.1', url };
+        return { status: available ? 'available' : 'current', latestVersion: tag || appVersion, url };
       } catch {
         return { status: 'failed' };
       }

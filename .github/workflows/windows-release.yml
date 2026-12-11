@@ -2,6 +2,7 @@ name: Windows Release Build
 
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches:
       - windows-widget
@@ -25,7 +26,16 @@ jobs:
       - name: Build Single-File Windows EXE
         shell: pwsh
         run: ./windows/native-win/build.ps1
+      - name: Generate Windows checksum
+        shell: pwsh
+        working-directory: windows/native-win/out
+        run: |
+          $hash = (Get-FileHash DalCalendar.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  DalCalendar.exe`n" | Set-Content -Encoding ascii -NoNewline DalCalendar.exe.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: DalCalendar-Windows-SingleFile
-          path: windows/native-win/out/DalCalendar.exe
+          path: |
+            windows/native-win/out/DalCalendar.exe
+            windows/native-win/out/DalCalendar.exe.sha256
+          if-no-files-found: error

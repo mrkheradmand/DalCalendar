@@ -10,7 +10,7 @@ See what’s on today, plan a recurring task, or convert a date without opening 
 
 **Version 1.13.0 · build 85**
 
-Requires **macOS 27 or later** on an **Apple silicon Mac**.
+The macOS app requires **macOS 27 or later** on an **Apple silicon Mac**.
 
 [GitHub Releases](https://github.com/mrkheradmand/DalCalendar/releases) · [Release notes](CHANGELOG.md)
 
@@ -23,6 +23,10 @@ Requires **macOS 27 or later** on an **Apple silicon Mac**.
 **If macOS blocks the first launch:** After trying to open DalCalendar, go to **System Settings → Privacy & Security** and click **Open Anyway**. Only do this for a copy you downloaded from the project’s GitHub Releases page. [Apple’s instructions](https://support.apple.com/en-us/102445)
 
 The disk image also includes [the installation note](Install.txt), which has a Terminal alternative (`xattr -cr /Applications/DalCalendar.app`).
+
+### Windows
+
+For releases built with the combined workflow, download and run `DalCalendar-<version>-windows-x64.exe` from the same GitHub Release. The standalone EXE uses the Microsoft Edge WebView2 Runtime.
 
 ## Get started
 

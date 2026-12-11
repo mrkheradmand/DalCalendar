@@ -5,6 +5,12 @@ $stageDir = Join-Path $root 'stage'
 $outDir = Join-Path $root 'out'
 $wvDir = Join-Path $root 'vendor\webview2'
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$manifestPath = Join-Path $root '..\..\Info.plist'
+[xml]$manifest = Get-Content -Raw -LiteralPath $manifestPath
+$version = $manifest.SelectSingleNode('/plist/dict/key[.="CFBundleShortVersionString"]/following-sibling::*[1][self::string]').InnerText
+if ($version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+  throw "Invalid release version in $manifestPath"
+}
 
 if (-not (Test-Path $csc)) {
   throw "C# compiler not found at $csc"
@@ -54,6 +60,8 @@ if (Test-Path $payloadZip) { Remove-Item $payloadZip -Force }
 Compress-Archive -Path "$stageDir\*" -DestinationPath $payloadZip -CompressionLevel Optimal
 
 Write-Host '3. Compiling standalone single-file DalCalendar.exe...'
+$versionSource = Join-Path $stageDir 'ReleaseVersion.cs'
+"[assembly: System.Reflection.AssemblyVersion(`"${version}.0`")]" | Set-Content -Encoding ascii $versionSource
 & $csc `
   /nologo `
   /target:winexe `
@@ -67,7 +75,8 @@ Write-Host '3. Compiling standalone single-file DalCalendar.exe...'
   /reference:System.IO.Compression.FileSystem.dll `
   /resource:"$payloadZip,DalCalendar.payload.zip" `
   /out:"$outDir\DalCalendar.exe" `
-  (Join-Path $root 'Program.cs')
+  (Join-Path $root 'Program.cs') `
+  $versionSource
 
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

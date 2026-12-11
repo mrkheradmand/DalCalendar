@@ -198,7 +198,7 @@ namespace DalCalendarWin
 
     internal sealed class DalTrayContext : ApplicationContext
     {
-        private const string AppVersion = "1.12.1";
+        private static readonly string AppVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         private static readonly Dictionary<string, string> WidgetFamilies = new Dictionary<string, string>
         {
             { "DalCalendarWidget01_TodayGlass", "small" },

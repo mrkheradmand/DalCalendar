@@ -25,7 +25,14 @@ permissions:
   contents: write
 
 jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch' || github.event.created
+    permissions:
+      contents: read
+    uses: ./.github/workflows/windows-release.yml
+
   release:
+    needs: windows
     if: github.event_name == 'workflow_dispatch' || github.event.created
     runs-on: xcode-27
     timeout-minutes: 25
@@ -82,7 +89,24 @@ jobs:
           echo "BUILD=$build" >> "$GITHUB_ENV"
           echo "DMG_NAME=DalCalendar-$version-arm64.dmg" >> "$GITHUB_ENV"
           echo "ZIP_NAME=DalCalendar-$version-arm64.zip" >> "$GITHUB_ENV"
+          echo "EXE_NAME=DalCalendar-$version-windows-x64.exe" >> "$GITHUB_ENV"
           echo "DEVELOPER_DIR=$(xcode-select -p)" >> "$GITHUB_ENV"
+
+      - name: Download Windows release artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: DalCalendar-Windows-SingleFile
+          path: ${{ runner.temp }}/windows-release
+
+      - name: Verify and name the Windows release files
+        shell: bash
+        working-directory: ${{ runner.temp }}/windows-release
+        run: |
+          set -euo pipefail
+          test -s DalCalendar.exe
+          shasum -a 256 -c DalCalendar.exe.sha256
+          mv DalCalendar.exe "$EXE_NAME"
+          shasum -a 256 "$EXE_NAME" > "$EXE_NAME.sha256"
 
       - name: Import persistent code-signing certificate
         shell: bash
@@ -217,6 +241,7 @@ jobs:
 
           notes="$RUNNER_TEMP/release-notes.md"
           stage="$RUNNER_TEMP/sparkle-stage"
+          windows="$RUNNER_TEMP/windows-release"
 
           if [[ "$is_draft" != true ]]; then
             if gh api "repos/{owner}/{repo}/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
@@ -228,7 +253,8 @@ jobs:
             fi
           fi
 
-          assets=("build/$DMG_NAME" "build/$DMG_NAME.sha256" "build/$ZIP_NAME" "build/$ZIP_NAME.sha256" "$stage/appcast.xml")
+          assets=("build/$DMG_NAME" "build/$DMG_NAME.sha256" "build/$ZIP_NAME" "build/$ZIP_NAME.sha256" "$stage/appcast.xml"
+                  "$windows/$EXE_NAME" "$windows/$EXE_NAME.sha256")
           for delta in "$stage"/*.delta; do
             [[ -f "$delta" ]] && assets+=("$delta")
           done
@@ -238,9 +264,11 @@ jobs:
           gh release download "$RELEASE_TAG" --dir "$downloaded" \
             --pattern "$DMG_NAME" --pattern "$DMG_NAME.sha256" \
             --pattern "$ZIP_NAME" --pattern "$ZIP_NAME.sha256" \
+            --pattern "$EXE_NAME" --pattern "$EXE_NAME.sha256" \
             --pattern "appcast.xml"
           cmp "build/$DMG_NAME.sha256" "$downloaded/$DMG_NAME.sha256"
           cmp "build/$ZIP_NAME.sha256" "$downloaded/$ZIP_NAME.sha256"
+          cmp "$windows/$EXE_NAME.sha256" "$downloaded/$EXE_NAME.sha256"
           cmp "$stage/appcast.xml" "$downloaded/appcast.xml"
-          (cd "$downloaded" && shasum -a 256 -c "$DMG_NAME.sha256" && shasum -a 256 -c "$ZIP_NAME.sha256")
+          (cd "$downloaded" && shasum -a 256 -c "$DMG_NAME.sha256" "$ZIP_NAME.sha256" "$EXE_NAME.sha256")
           gh release edit "$RELEASE_TAG" --draft=false --latest --notes-file "$notes"
