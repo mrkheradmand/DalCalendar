@@ -8,7 +8,7 @@ See what’s on today, plan a recurring task, or convert a date without opening 
 
 *Product mockup based on the DalCalendar interface.*
 
-**Version 1.13.0 · build 85**
+**Version 1.14.0 · build 86**
 
 The macOS app requires **macOS 27 or later** on an **Apple silicon Mac**.
 

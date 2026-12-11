@@ -2,6 +2,22 @@
 
 ---
 
+## 1.14.0 (build 86) — 2026-12-11
+
+### Added
+
+- DalCalendar for Windows is available as a standalone x64 executable with a system-tray calendar, desktop widgets, and local tasks and events.
+
+### Modified
+
+- GitHub Releases include the Windows EXE and its SHA-256 checksum alongside the macOS downloads. Both builds must pass verification before publication.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.13.0 (build 85) — 2026-12-11
 
 ### Added
