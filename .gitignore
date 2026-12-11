@@ -8,3 +8,12 @@ PLAN.md
 BACKUP_REPO_DalCalendar/
 BACKUP_REPO_DalCalendar.command
 BIN/
+windows/app/node_modules/
+windows/app/dist/
+windows/app/dist-electron/
+windows/app/release/
+windows/app/build/
+windows/native-win/vendor/
+windows/native-win/out/
+windows/native-win/*.zip
+

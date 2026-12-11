@@ -1,0 +1,48 @@
+{
+  "source": "Tests/WidgetChecks.swift",
+  "deepLinkRoundTrip": [
+    { "kind": "today", "url": "dalcalendar://today" },
+    { "kind": "day", "day": "2026-12-08", "url": "dalcalendar://day/2026-12-08" },
+    { "kind": "newItem", "itemKind": "event", "day": "2026-12-08", "url": "dalcalendar://new?kind=event&day=2026-12-08" },
+    { "kind": "newItem", "itemKind": "task", "day": null, "url": "dalcalendar://new?kind=task" },
+    { "kind": "convert", "day": "2026-12-08", "url": "dalcalendar://convert?day=2026-12-08" }
+  ],
+  "sanitizedSourceLabelCases": [
+    { "raw": "user.name@gmail.com", "expected": "" },
+    { "raw": "Work (user@example.com)", "expected": "Work" },
+    { "raw": "یادآور", "expected": "یادآور" }
+  ],
+  "cityCatalogChecks": {
+    "minCount": 200,
+    "expectedExactCount": 233,
+    "searchCases": [
+      { "query": "مشهد", "expectedFirstId": "mashhad-ir" },
+      { "query": "tokyo", "expectedFirstId": "tokyo-jp" }
+    ],
+    "lookupCases": [
+      { "key": "london-gb", "expectedTz": "Europe/London" },
+      { "key": "Mashhad · مشهد", "expectedId": "mashhad-ir" }
+    ]
+  },
+  "widgetKindIDs": {
+    "compactMonthGrid": "DalCalendarWidget05_CompactMonthGrid",
+    "agendaCommandCenter": "DalCalendarWidget09_AgendaCommandCenter",
+    "panoramicBoard": "DalCalendarWidget10_PanoramicBoard",
+    "weatherDualTime": "DalCalendarWidget13_WeatherDualTime",
+    "worldClocksBar": "DalCalendarWidget15_WorldClocksBar",
+    "yearGlanceBoard": "DalCalendarWidget20_YearGlanceBoard",
+    "analogClock": "DalCalendarWidget24_AnalogClock"
+  },
+  "legacySnapshotStyleDefault": {
+    "preset": "system",
+    "appearance": "system",
+    "cardContrast": "balanced",
+    "holidayTone": "red",
+    "useCustomAccent": false,
+    "customAccentColor": "cobalt",
+    "showDots": true,
+    "showSecondaryDates": true,
+    "showWeather": true,
+    "showCompletedTasks": true
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "years": {
+    "2026": {
+      "US": {
+        "01-01": {
+          "fa": "سال نو",
+          "en": "New Year's Day"
+        },
+        "01-19": {
+          "fa": "روز مارتین لوتر کینگ",
+          "en": "Martin Luther King Jr. Day"
+        },
+        "02-16": {
+          "fa": "زادروز واشینگتن",
+          "en": "Washington's Birthday"
+        },
+        "05-25": {
+          "fa": "روز یادبود",
+          "en": "Memorial Day"
+        },
+        "06-19": {
+          "fa": "جونتینث",
+          "en": "Juneteenth"
+        },
+        "07-03": {
+          "fa": "تعطیلی روز استقلال",
+          "en": "Independence Day (observed)"
+        },
+        "07-04": {
+          "fa": "روز استقلال",
+          "en": "Independence Day"
+        },
+        "09-07": {
+          "fa": "روز کارگر",
+          "en": "Labor Day"
+        },
+        "10-12": {
+          "fa": "روز کلمب",
+          "en": "Columbus Day"
+        },
+        "11-11": {
+          "fa": "روز کهنه‌سربازان",
+          "en": "Veterans Day"
+        },
+        "11-26": {
+          "fa": "روز شکرگزاری",
+          "en": "Thanksgiving"
+        },
+        "12-25": {
+          "fa": "کریسمس",
+          "en": "Christmas Day"
+        }
+      },
+      "CA": {
+        "01-01": {
+          "fa": "سال نو",
+          "en": "New Year's Day"
+        },
+        "04-03": {
+          "fa": "جمعهٔ نیک",
+          "en": "Good Friday"
+        },
+        "04-06": {
+          "fa": "دوشنبهٔ عید پاک",
+          "en": "Easter Monday"
+        },
+        "05-18": {
+          "fa": "روز ویکتوریا",
+          "en": "Victoria Day"
+        },
+        "07-01": {
+          "fa": "روز کانادا",
+          "en": "Canada Day"
+        },
+        "09-07": {
+          "fa": "روز کارگر",
+          "en": "Labour Day"
+        },
+        "09-30": {
+          "fa": "روز حقیقت و آشتی",
+          "en": "Truth and Reconciliation"
+        },
+        "10-12": {
+          "fa": "روز شکرگزاری",
+          "en": "Thanksgiving"
+        },
+        "11-11": {
+          "fa": "روز یادبود",
+          "en": "Remembrance Day"
+        },
+        "12-25": {
+          "fa": "کریسمس",
+          "en": "Christmas Day"
+        },
+        "12-26": {
+          "fa": "باکسینگ دی",
+          "en": "Boxing Day"
+        }
+      }
+    },
+    "2027": {
+      "US": {
+        "01-01": {
+          "fa": "سال نو",
+          "en": "New Year's Day"
+        }
+      },
+      "CA": {
+        "01-01": {
+          "fa": "سال نو",
+          "en": "New Year's Day"
+        }
+      }
+    }
+  }
+}

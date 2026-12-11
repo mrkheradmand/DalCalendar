@@ -1,0 +1,60 @@
+{
+  "name": "dalcalendar-windows-app",
+  "version": "1.12.1",
+  "description": "DalCalendar Windows Desktop Widgets and System Tray Calendar",
+  "main": "dist-electron/main.cjs",
+  "author": "DalCalendar Contributors",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:electron",
+    "start": "npm run build && node scripts/launch-electron.mjs",
+    "smoke": "npm run build && node scripts/launch-electron.mjs --smoke-test",
+    "pack:dir": "npm run build && electron-builder --win --dir",
+    "dist:win": "npm run build && electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "local.jey.DalCalendar",
+    "productName": "DalCalendar",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "protocols": [
+      {
+        "name": "DalCalendar URL",
+        "schemes": ["dalcalendar"]
+      }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

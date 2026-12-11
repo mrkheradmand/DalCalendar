@@ -1,0 +1,12 @@
+{
+  "name": "dalcalendar-windows",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Windows desktop widget and tray port of DalCalendar",
+  "scripts": {
+    "extract:phase0": "node scripts/extract-phase0-data.mjs",
+    "test:phase0": "node --test tests/phase0.test.mjs",
+    "test": "node --test tests/*.test.*"
+  }
+}

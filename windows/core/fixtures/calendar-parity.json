@@ -1,0 +1,128 @@
+{
+  "source": "Tests/CalendarChecks.swift",
+  "borkowskiSweep": {
+    "leapsMod33": [1, 5, 9, 13, 17, 22, 26, 30],
+    "anchorGregorian": "1996-03-20",
+    "anchorPersian": { "year": 1375, "month": 1, "day": 1 },
+    "persianYearStart": 1355,
+    "persianYearEnd": 1455,
+    "windowStart": "1976-11-30",
+    "windowEnd": "2076-11-30",
+    "expectedCheckedCount": 36526
+  },
+  "gridAndLabels": {
+    "checkpoint": "2026-11-30",
+    "persianGridCount": 35,
+    "persianGridCheckpointIndex": 9,
+    "persianGridFirstWeekday": 7,
+    "persianHeading": "آذر ۱۴۰۵",
+    "persianSubtitle": "Nov - Dec 2026",
+    "checkpointHasHoliday": false,
+    "holidayCheckDay": "2026-12-23",
+    "holidayCheckIsReligiousHoliday": true,
+    "nowruz2027": "2027-03-21",
+    "decFirst": "2026-12-01",
+    "decFirstGregorianRemaining": 31,
+    "decFirstGregorianPercentRounded": 92,
+    "decFirstPersianRemaining": 110,
+    "decFirstTodayLabelEn": "Tue, Dec 1, 2026",
+    "decFirstTodayLabelFa": "سه‌شنبه ۱۰ آذر ۱۴۰۵",
+    "leapYear2028Checks": [
+      { "iso": "2028-01-01", "remaining": 366 },
+      { "iso": "2028-02-29", "remaining": 307 },
+      { "iso": "2028-12-31", "remaining": 1 }
+    ],
+    "menuBarFormatsOrder": [
+      "day",
+      "monthDay",
+      "yearMonthDay",
+      "weekdayDay",
+      "weekdayMonthDay",
+      "fullDate",
+      "bothCalendars"
+    ],
+    "decFirstMenuBarGregorian": [
+      "1",
+      "Dec 1",
+      "2026/12/01",
+      "Tue 1",
+      "Tue Dec 1",
+      "Tue, Dec 1, 2026",
+      "Dec 1 · ۱۰ آذر"
+    ],
+    "decFirstMenuBarPersian": [
+      "۱۰",
+      "۱۰ آذر",
+      "۱۴۰۵/۰۹/۱۰",
+      "سه‌شنبه ۱۰",
+      "سه‌شنبه ۱۰ آذر",
+      "سه‌شنبه ۱۰ آذر ۱۴۰۵",
+      "۱۰ آذر · Dec 1"
+    ]
+  },
+  "officialObservancesChecks": [
+    { "persian": [1404, 1, 2], "mustContainHolidayEnPrefixes": ["Nowruz", "Martyrdom of Imam Ali"], "estimated": false },
+    { "persian": [1404, 1, 12], "mustContainHolidayEnPrefixes": ["Islamic Republic Day", "Eid al-Fitr Holiday"], "estimated": false },
+    { "persian": [1404, 6, 2], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Reza"], "estimated": false },
+    { "persian": [1404, 12, 20], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Ali"], "estimated": false },
+    { "persian": [1404, 12, 29], "mustContainHolidayEnPrefixes": ["Oil Nationalization Day", "Quds Day"], "estimated": false },
+    { "persian": [1405, 1, 1], "mustContainHolidayEnPrefixes": ["Nowruz", "Eid al-Fitr"], "estimated": false },
+    { "persian": [1405, 1, 2], "mustContainHolidayEnPrefixes": ["Nowruz", "Eid al-Fitr Holiday"], "estimated": false },
+    { "persian": [1405, 3, 14], "mustContainHolidayEnPrefixes": ["Death of Ayatollah Khomeini", "Eid al-Ghadir"], "estimated": false },
+    { "persian": [1405, 5, 22], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Reza"], "estimated": false },
+    { "persian": [1405, 12, 14], "mustContainHolidayEnPrefixes": ["Quds Day"], "estimated": false },
+    { "persian": [1405, 12, 19], "mustContainHolidayEnPrefixes": ["Eid al-Fitr"], "estimated": false },
+    { "persian": [1405, 12, 20], "mustContainHolidayEnPrefixes": ["Eid al-Fitr Holiday"], "estimated": false },
+    { "persian": [1406, 1, 1], "mustContainHolidayEnPrefixes": ["Nowruz"], "estimated": false },
+    { "persian": [1406, 1, 4], "mustContainHolidayEnPrefixes": ["Nowruz"], "estimated": false },
+    { "persian": [1406, 1, 12], "mustContainHolidayEnPrefixes": ["Islamic Republic Day"], "estimated": false },
+    { "persian": [1406, 1, 13], "mustContainHolidayEnPrefixes": ["Nature Day"], "estimated": false },
+    { "persian": [1406, 1, 14], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Jafar al-Sadiq"], "estimated": false },
+    { "persian": [1406, 2, 27], "mustContainHolidayEnPrefixes": ["Eid al-Adha"], "estimated": false },
+    { "persian": [1406, 3, 4], "mustContainHolidayEnPrefixes": ["Eid al-Ghadir"], "estimated": false },
+    { "persian": [1406, 3, 14], "mustContainHolidayEnPrefixes": ["Death of Ayatollah Khomeini"], "estimated": false },
+    { "persian": [1406, 3, 15], "mustContainHolidayEnPrefixes": ["15 Khordad"], "estimated": false },
+    { "persian": [1406, 3, 24], "mustContainHolidayEnPrefixes": ["Tasua"], "estimated": false },
+    { "persian": [1406, 3, 25], "mustContainHolidayEnPrefixes": ["Ashura"], "estimated": false },
+    { "persian": [1406, 5, 3], "mustContainHolidayEnPrefixes": ["Arbaeen"], "estimated": false },
+    { "persian": [1406, 5, 11], "mustContainHolidayEnPrefixes": ["Death of the Prophet"], "estimated": false },
+    { "persian": [1406, 5, 12], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Reza"], "estimated": false },
+    { "persian": [1406, 5, 20], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Hasan al-Askari"], "estimated": false },
+    { "persian": [1406, 5, 29], "mustContainHolidayEnPrefixes": ["Birth of the Prophet"], "estimated": false },
+    { "persian": [1406, 8, 11], "mustContainHolidayEnPrefixes": ["Martyrdom of Fatima"], "estimated": false },
+    { "persian": [1406, 9, 21], "mustContainHolidayEnPrefixes": ["Birth of Imam Ali"], "estimated": false },
+    { "persian": [1406, 10, 5], "mustContainHolidayEnPrefixes": ["Mab"], "estimated": false },
+    { "persian": [1406, 10, 23], "mustContainHolidayEnPrefixes": ["Birth of Imam Mahdi"], "estimated": false },
+    { "persian": [1406, 11, 22], "mustContainHolidayEnPrefixes": ["Revolution Day"], "estimated": false },
+    { "persian": [1406, 11, 28], "mustContainHolidayEnPrefixes": ["Martyrdom of Imam Ali"], "estimated": false },
+    { "persian": [1406, 12, 6], "mustContainHolidayEnPrefixes": ["Quds Day"], "estimated": false },
+    { "persian": [1406, 12, 8], "mustContainHolidayEnPrefixes": ["Eid al-Fitr"], "estimated": false },
+    { "persian": [1406, 12, 9], "mustContainHolidayEnPrefixes": ["Eid al-Fitr"], "estimated": false },
+    { "persian": [1406, 12, 29], "mustContainHolidayEnPrefixes": ["Oil Nationalization Day"], "estimated": false }
+  ],
+  "nonHolidayAndDynamicChecks": [
+    { "persian": [1405, 9, 9], "expectNonHolidayCategory": "religious" },
+    { "persian": [1405, 9, 9], "expectNonHolidayCategory": "cultural", "expectFaOrEn": "Persian Gulf Islands Day" },
+    { "persian": [1405, 9, 30], "expectAnyHoliday": false },
+    { "persian": [1405, 9, 16], "expectNonHolidayCategory": "cultural", "faIncludes": "دانشجو" },
+    { "persian": [1405, 7, 16], "expectNonHolidayCategory": "cultural", "faIncludes": "مهرگان" },
+    { "persian": [1405, 11, 10], "expectNonHolidayCategory": "cultural", "faIncludes": "سَدَه" },
+    { "persian": [1405, 12, 25], "expectNonHolidayCategory": "cultural", "faIncludes": "چهارشنبه" },
+    { "persian": [1405, 12, 26], "forbidFaIncludes": "چهارشنبه" },
+    { "gregorian": "2026-05-01", "expectNonHolidayCategory": "international" },
+    { "persian": [1405, 6, 4], "expectNonHolidayCategory": "professions" }
+  ],
+  "fallbackEstimatedChecks": {
+    "fixedSolarYears": [1403, 1407, 1408, 1430, 1460],
+    "overlap1407_3_14": [
+      { "en": "Death of Ayatollah Khomeini", "holiday": true, "estimated": false },
+      { "en": "Ashura", "holiday": true, "estimated": true }
+    ],
+    "estimatedLunar": [
+      { "persian": [1430, 3, 19], "en": "Quds Day", "holiday": true, "estimated": true },
+      { "persian": [1430, 6, 4], "en": "Eid al-Ghadir", "holiday": true, "estimated": true },
+      { "persian": [1430, 8, 13], "en": "Martyrdom of Imam Reza", "holiday": true, "estimated": true },
+      { "persian": [1403, 1, 22], "en": "Eid al-Fitr", "holiday": true, "estimated": true }
+    ]
+  }
+}

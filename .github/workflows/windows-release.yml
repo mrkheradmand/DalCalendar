@@ -1,0 +1,31 @@
+name: Windows Release Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - windows-widget
+    paths:
+      - 'windows/**'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run Core Parity Tests
+        working-directory: windows
+        run: npm test
+      - name: Install App Dependencies
+        working-directory: windows/app
+        run: npm ci
+      - name: Build Single-File Windows EXE
+        shell: pwsh
+        run: ./windows/native-win/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DalCalendar-Windows-SingleFile
+          path: windows/native-win/out/DalCalendar.exe

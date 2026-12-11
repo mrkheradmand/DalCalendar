@@ -1,0 +1,1461 @@
+[
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 1
+    },
+    "fa": "آغاز نوروز",
+    "en": "Nowruz (Day 1)",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 2
+    },
+    "fa": "عید نوروز",
+    "en": "Nowruz (Day 2)",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 3
+    },
+    "fa": "عید نوروز",
+    "en": "Nowruz (Day 3)",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 4
+    },
+    "fa": "عید نوروز",
+    "en": "Nowruz (Day 4)",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 6
+    },
+    "fa": "زادروز زرتشت پیامبر",
+    "en": "Birth of Zoroaster",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 10,
+      "day": 17
+    },
+    "fa": "روز فرهنگ پهلوانی و ورزش زورخانه‌ای",
+    "en": "Pahlevani & Zoorkhaneh Culture Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 7
+    },
+    "fa": "روز هنرهای نمایشی",
+    "en": "Performing Arts Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 12
+    },
+    "fa": "روز جمهوری اسلامی ایران",
+    "en": "Islamic Republic Day",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 13
+    },
+    "fa": "روز طبیعت (سیزده‌به‌در)",
+    "en": "Nature Day (Sizdah Bedar)",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 10,
+      "day": 25
+    },
+    "fa": "شهادت امام جعفر صادق (ع)",
+    "en": "Martyrdom of Imam Jafar al-Sadiq",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 4,
+      "day": 7
+    },
+    "fa": "روز جهانی سلامتی",
+    "en": "World Health Day",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 11,
+      "day": 1
+    },
+    "fa": "ولادت حضرت معصومه (س) و روز دختران · آغاز دههٔ کرامت",
+    "en": "Birth of Fatimah al-Masumeh & Girls' Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 19
+    },
+    "fa": "فرورین‌روز، جشن فروردینگان",
+    "en": "Farvardigan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 25
+    },
+    "fa": "روز بزرگداشت عطار نیشابوری",
+    "en": "Attar of Nishapur Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 11,
+      "day": 11
+    },
+    "fa": "ولادت امام رضا (ع)",
+    "en": "Birth of Imam Reza",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
+      "day": 29
+    },
+    "fa": "روز ارتش جمهوری اسلامی و نیروی زمینی",
+    "en": "Army Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 1
+    },
+    "fa": "روز بزرگداشت سعدی · روز نثر فارسی",
+    "en": "Saadi Day · Persian Prose Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 3
+    },
+    "fa": "روز بزرگداشت شیخ بهایی · روز معماری",
+    "en": "Sheikh Bahai & Architecture Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 3
+    },
+    "fa": "اردیبهشت‌روز، جشن اردیبهشتگان",
+    "en": "Ordibeheshtgan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 10
+    },
+    "fa": "روز ملی خلیج فارس",
+    "en": "National Persian Gulf Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 5,
+      "day": 1
+    },
+    "fa": "روز جهانی کار و کارگر",
+    "en": "International Workers' Day",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 12
+    },
+    "fa": "روز معلم · شهادت استاد مرتضی مطهری (۱۳۵۸)",
+    "en": "Teachers' Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunarMonthEnd",
+      "month": 11
+    },
+    "fa": "شهادت امام محمد تقی «جوادالائمه» (ع)",
+    "en": "Martyrdom of Imam Jawad",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 1
+    },
+    "fa": "سالروز ازدواج امام علی (ع) و حضرت فاطمه (س) · روز ازدواج",
+    "en": "Marriage of Imam Ali & Fatimah · Marriage Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 7
+    },
+    "fa": "شهادت امام محمد باقر (ع)",
+    "en": "Martyrdom of Imam Muhammad al-Baqir",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 25
+    },
+    "fa": "روز پاسداشت زبان فارسی و بزرگداشت فردوسی",
+    "en": "Persian Language & Ferdowsi Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 9
+    },
+    "fa": "روز عرفه (روز نیایش)",
+    "en": "Day of Arafah",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 10
+    },
+    "fa": "عید سعید قربان · آغاز دههٔ امامت و ولایت",
+    "en": "Eid al-Adha",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 28
+    },
+    "fa": "روز بزرگداشت حکیم عمر خیام",
+    "en": "Omar Khayyam Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 2,
+      "day": 31
+    },
+    "fa": "روز اهدای عضو، اهدای زندگی",
+    "en": "Organ Donation Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 15
+    },
+    "fa": "ولادت امام علی‌النقی الهادی (ع)",
+    "en": "Birth of Imam Ali al-Hadi",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 1
+    },
+    "fa": "روز بزرگداشت ملاصدرا",
+    "en": "Mulla Sadra Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 3
+    },
+    "fa": "فتح خرمشهر (۱۳۶۱) و روز مقاومت، ایثار و پیروزی",
+    "en": "Liberation of Khorramshahr",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 18
+    },
+    "fa": "عید سعید غدیر خم",
+    "en": "Eid al-Ghadir",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 12,
+      "day": 20
+    },
+    "fa": "ولادت امام موسی کاظم (ع)",
+    "en": "Birth of Imam Musa al-Kazim",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 6
+    },
+    "fa": "خردادروز، جشن خردادگان",
+    "en": "Khordadgan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 14
+    },
+    "fa": "رحلت امام خمینی (۱۳۶۸)",
+    "en": "Death of Ayatollah Khomeini",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 15
+    },
+    "fa": "قیام خونین ۱۵ خرداد (۱۳۴۲)",
+    "en": "15 Khordad Uprising",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 6,
+      "day": 5
+    },
+    "fa": "روز جهانی محیط زیست",
+    "en": "World Environment Day",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 1,
+      "day": 1
+    },
+    "fa": "آغاز سال هجری قمری · روز بزرگداشت محتشم کاشانی · روز شعر و ادبیات آیینی",
+    "en": "Islamic New Year (1 Muharram)",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 3,
+      "day": 20
+    },
+    "fa": "روز صنایع دستی · روز ملی فرش",
+    "en": "Handicrafts & National Carpet Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 1,
+      "day": 9
+    },
+    "fa": "تاسوعای حسینی",
+    "en": "Tasua",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 1,
+      "day": 10
+    },
+    "fa": "عاشورای حسینی",
+    "en": "Ashura",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 1,
+      "day": 12
+    },
+    "fa": "شهادت امام زین‌العابدین (ع)",
+    "en": "Martyrdom of Imam Zayn al-Abidin",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 4,
+      "day": 10
+    },
+    "fa": "روز بزرگداشت صائب تبریزی",
+    "en": "Saeb Tabrizi Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 4,
+      "day": 13
+    },
+    "fa": "تیرروز، جشن تیرگان",
+    "en": "Tirgan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 4,
+      "day": 14
+    },
+    "fa": "روز قلم",
+    "en": "Pen Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 4,
+      "day": 18
+    },
+    "fa": "روز ادبیات کودکان و نوجوانان",
+    "en": "Children's & Young Adult Literature Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 4,
+      "day": 22
+    },
+    "fa": "روز بزرگداشت خوارزمی · روز فناوری اطلاعات",
+    "en": "Al-Khwarizmi & Information Technology Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 2,
+      "day": 20
+    },
+    "fa": "اربعین حسینی",
+    "en": "Arbaeen",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 5,
+      "day": 7
+    },
+    "fa": "مردادروز، جشن مردادگان",
+    "en": "Mordadgan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 5,
+      "day": 8
+    },
+    "fa": "روز بزرگداشت شیخ شهاب‌الدین سهروردی (شیخ اشراق)",
+    "en": "Suhrawardi (Sheikh al-Ishraq) Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 5,
+      "day": 9
+    },
+    "fa": "روز اهدای خون",
+    "en": "Blood Donation Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 2,
+      "day": 28
+    },
+    "fa": "رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)",
+    "en": "Death of the Prophet & Imam Hasan",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunarMonthEnd",
+      "month": 2
+    },
+    "fa": "شهادت امام رضا (ع)",
+    "en": "Martyrdom of Imam Reza",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 5,
+      "day": 14
+    },
+    "fa": "صدور فرمان مشروطیت (۱۲۸۵) · روز حقوق بشر اسلامی",
+    "en": "Constitutional Revolution Anniversary",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 5,
+      "day": 17
+    },
+    "fa": "روز خبرنگار · سالروز شهادت محمود صارمی",
+    "en": "Journalists' Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 3,
+      "day": 8
+    },
+    "fa": "شهادت امام حسن عسکری (ع) و آغاز امامت حضرت ولی‌عصر (عج)",
+    "en": "Martyrdom of Imam Hasan al-Askari",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 3,
+      "day": 12
+    },
+    "fa": "ولادت پیامبر اکرم (ص) به روایت اهل سنت · آغاز هفتهٔ وحدت",
+    "en": "Prophet's Birthday (Sunni) · Unity Week",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 3,
+      "day": 17
+    },
+    "fa": "ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)",
+    "en": "Birth of the Prophet & Imam Jafar al-Sadiq",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 1
+    },
+    "fa": "روز بزرگداشت ابوعلی سینا · روز پزشک",
+    "en": "Avicenna & Doctors' Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 4
+    },
+    "fa": "روز کارمند",
+    "en": "Government Employees' Day",
+    "category": "professions",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 4
+    },
+    "fa": "شهریورروز، جشن شهریورگان · زادروز داراب (کوروش) · عروج مانی",
+    "en": "Shahrivargan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 5
+    },
+    "fa": "روز بزرگداشت محمدبن زکریای رازی · روز داروسازی · روز کُشتی",
+    "en": "Razi, Pharmacists' & Wrestling Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 13
+    },
+    "fa": "روز بزرگداشت ابوریحان بیرونی · روز علوم پایه · روز تعاون",
+    "en": "Al-Biruni & Basic Sciences Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 4,
+      "day": 8
+    },
+    "fa": "ولادت امام حسن عسکری (ع)",
+    "en": "Birth of Imam Hasan al-Askari",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 4,
+      "day": 10
+    },
+    "fa": "وفات حضرت معصومه (س)",
+    "en": "Death of Fatimah al-Masumeh",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 21
+    },
+    "fa": "روز سینما",
+    "en": "National Cinema Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 6,
+      "day": 27
+    },
+    "fa": "روز شعر و ادب فارسی · روز بزرگداشت استاد شهریار",
+    "en": "Persian Poetry & Shahriar Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 7
+    },
+    "fa": "روز آتش‌نشانی و ایمنی",
+    "en": "Firefighters & Safety Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 7
+    },
+    "fa": "روز بزرگداشت شمس تبریزی",
+    "en": "Shams Tabrizi Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 8
+    },
+    "fa": "روز بزرگداشت مولوی",
+    "en": "Rumi (Mowlavi) Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 5,
+      "day": 5
+    },
+    "fa": "ولادت حضرت زینب (س) و روز پرستار",
+    "en": "Birth of Zaynab & Nurses' Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 10,
+      "day": 8
+    },
+    "fa": "روز جهانی کودک",
+    "en": "World Children's Day",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 16
+    },
+    "fa": "مهرروز، جشن مهرگان",
+    "en": "Mehregan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 20
+    },
+    "fa": "روز بزرگداشت حافظ",
+    "en": "Hafez Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 7,
+      "day": 26
+    },
+    "fa": "روز تربیت بدنی و ورزش",
+    "en": "Physical Education & Sports Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 1
+    },
+    "fa": "روز بزرگداشت ابوالفضل بیهقی",
+    "en": "Abolfazl Beyhaqi Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 7
+    },
+    "fa": "روز کوروش بزرگ، سالروز ورود کوروش به بابل در سال ۵۳۹ پیش از میلاد",
+    "en": "Cyrus the Great Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 10
+    },
+    "fa": "آبان‌روز، جشن آبانگان",
+    "en": "Abangan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 6,
+      "day": 3
+    },
+    "fa": "شهادت حضرت فاطمه زهرا (س)",
+    "en": "Martyrdom of Fatima",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 13
+    },
+    "fa": "روز دانش‌آموز · تسخیر لانهٔ جاسوسی · تبعید امام خمینی",
+    "en": "School Students' Day (13 Aban)",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 24
+    },
+    "fa": "روز کتاب، کتابخوانی و کتابدار · بزرگداشت علامه طباطبایی",
+    "en": "Book & Reading Day · Allameh Tabatabaei",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 6,
+      "day": 20
+    },
+    "fa": "ولادت حضرت فاطمه زهرا (س) و روز زن · تولد امام خمینی",
+    "en": "Birth of Fatima & Women's / Mother's Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 8,
+      "day": 30
+    },
+    "fa": "روز بزرگداشت ابونصر فارابی · روز حکمت و فلسفه · روز قهرمان ملی",
+    "en": "Al-Farabi & Philosophy Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 9,
+      "day": 9
+    },
+    "fa": "روز جزایر سه‌گانهٔ خلیج فارس (بوموسی، تنب بزرگ و کوچک)",
+    "en": "Persian Gulf Islands Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 1
+    },
+    "fa": "ولادت امام محمد باقر (ع) · روز نهج‌البلاغه · بزرگداشت شیخ مفید",
+    "en": "Birth of Imam Muhammad al-Baqir",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 9,
+      "day": 9
+    },
+    "fa": "آذرروز، جشن آذرگان",
+    "en": "Azargan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 3
+    },
+    "fa": "شهادت امام علی‌النقی الهادی (ع)",
+    "en": "Martyrdom of Imam Ali al-Hadi",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 9,
+      "day": 16
+    },
+    "fa": "روز دانشجو",
+    "en": "University Students' Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 10
+    },
+    "fa": "ولادت امام محمد تقی «جوادالائمه» (ع) و روز پسر",
+    "en": "Birth of Imam Jawad & Boys' Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 13
+    },
+    "fa": "ولادت امام علی (ع) و روز پدر · آغاز ایام‌البیض (اعتکاف)",
+    "en": "Birth of Imam Ali & Father's Day",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 15
+    },
+    "fa": "ارتحال حضرت زینب (س) · تغییر قبلهٔ مسلمین",
+    "en": "Death of Zaynab · Change of Qibla",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 9,
+      "day": 25
+    },
+    "fa": "روز پژوهش",
+    "en": "Research Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 9,
+      "day": 30
+    },
+    "fa": "شب یلدا (چله)",
+    "en": "Yalda Night",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 10,
+      "day": 1
+    },
+    "fa": "روز میلاد خورشید، جشن خرم‌روز · نخستین جشن دیگان · دیدار طلوع خورشید در تقویم آفتابی چارتاقی نیاسر",
+    "en": "Khorram-Ruz · First Deygan (Birth of the Sun)",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 25
+    },
+    "fa": "شهادت امام موسی کاظم (ع)",
+    "en": "Martyrdom of Imam Musa al-Kazim",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 10,
+      "day": 4
+    },
+    "fa": "روز بزرگداشت رودکی",
+    "en": "Rudaki Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 12,
+      "day": 25
+    },
+    "fa": "ولادت حضرت عیسی مسیح (ع) (کریسمس)",
+    "en": "Christmas / Birth of Jesus",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 7,
+      "day": 27
+    },
+    "fa": "مبعث پیامبر اکرم (ص)",
+    "en": "Mab'ath",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 8,
+      "day": 3
+    },
+    "fa": "ولادت امام حسین (ع) و روز پاسدار",
+    "en": "Birth of Imam Husayn",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 1,
+      "day": 1
+    },
+    "fa": "آغاز سال میلادی",
+    "en": "New Year's Day (Gregorian)",
+    "category": "international",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 8,
+      "day": 4
+    },
+    "fa": "ولادت حضرت ابوالفضل العباس (ع) و روز جانباز",
+    "en": "Birth of Abbas ibn Ali & Veterans' Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 8,
+      "day": 5
+    },
+    "fa": "ولادت امام زین‌العابدین (ع) · روز صحیفه سجادیه",
+    "en": "Birth of Imam Zayn al-Abidin",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 8,
+      "day": 11
+    },
+    "fa": "ولادت حضرت علی اکبر (ع) و روز جوان",
+    "en": "Birth of Ali al-Akbar & Youth Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 10,
+      "day": 20
+    },
+    "fa": "شهادت میرزا تقی‌خان امیرکبیر (۱۲۳۰)",
+    "en": "Amir Kabir Commemoration Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 8,
+      "day": 15
+    },
+    "fa": "ولادت حضرت قائم (عج) (نیمهٔ شعبان) · روز سربازان گمنام",
+    "en": "Birth of Imam Mahdi (Mid-Sha'ban)",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 1
+    },
+    "fa": "روز بزرگداشت خاقانی شروانی",
+    "en": "Khaqani Shirvani Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 2
+    },
+    "fa": "بهمن‌روز، جشن بهمنگان",
+    "en": "Bahmangan Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 6
+    },
+    "fa": "روز بزرگداشت صفی‌الدین اُرمَوی · روز آواها و نواهای ایرانی",
+    "en": "Safi al-Din al-Urmawi & Iranian Music Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 1
+    },
+    "fa": "آغاز ماه رمضان · روز قرآن",
+    "en": "Start of Ramadan · Quran Day",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 10
+    },
+    "fa": "آبان‌روز، جشن سَدَه، آتش‌افروزی بر بام‌ها · نمایش‌بازی همگانی",
+    "en": "Sadeh Festival",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 14
+    },
+    "fa": "روز فناوری فضایی",
+    "en": "National Space Technology Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 10
+    },
+    "fa": "وفات حضرت خدیجه (س)",
+    "en": "Death of Khadijah",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 11,
+      "day": 22
+    },
+    "fa": "پیروزی انقلاب اسلامی ایران (۱۳۵۷)",
+    "en": "Revolution Day",
+    "category": "cultural",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 15
+    },
+    "fa": "ولادت امام حسن مجتبی (ع) و روز اکرام خیرین",
+    "en": "Birth of Imam Hasan al-Mujtaba",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 18
+    },
+    "fa": "شب قدر (اول)",
+    "en": "Laylat al-Qadr (Night 19)",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 19
+    },
+    "fa": "ضربت خوردن امام علی (ع)",
+    "en": "Wounding of Imam Ali",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 20
+    },
+    "fa": "شب قدر (دوم)",
+    "en": "Laylat al-Qadr (Night 21)",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 21
+    },
+    "fa": "شهادت امام علی (ع)",
+    "en": "Martyrdom of Imam Ali",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 9,
+      "day": 22
+    },
+    "fa": "شب قدر (سوم)",
+    "en": "Laylat al-Qadr (Night 23)",
+    "category": "religious",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 5
+    },
+    "fa": "روز بزرگداشت خواجه نصیرالدین طوسی · روز مهندسی",
+    "en": "Nasir al-Din al-Tusi & Engineers' Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 5
+    },
+    "fa": "اسفندروز، جشن اسفندگان، گرامیداشت زمین و بانوان · جشن برزگران",
+    "en": "Esfandegan / Sepandarmazgan (Iranian Love & Earth Day)",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "lunarLastWeekday",
+      "month": 9,
+      "weekday": 6
+    },
+    "fa": "روز جهانی قدس",
+    "en": "Quds Day",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 10,
+      "day": 1
+    },
+    "fa": "عید سعید فطر",
+    "en": "Eid al-Fitr",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "lunar",
+      "month": 10,
+      "day": 2
+    },
+    "fa": "تعطیل به مناسبت عید سعید فطر",
+    "en": "Eid al-Fitr Holiday",
+    "category": "religious",
+    "holiday": true
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 14
+    },
+    "fa": "روز احسان و نیکوکاری · ترویج فرهنگ قرض‌الحسنه",
+    "en": "Charity & Benevolence Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 15
+    },
+    "fa": "روز درختکاری · روز آموزش همگانی حفظ محیط زیست",
+    "en": "Tree Planting (Arbor) Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 21
+    },
+    "fa": "روز بزرگداشت نظامی گنجوی",
+    "en": "Nezami Ganjavi Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 25
+    },
+    "fa": "روز بزرگداشت پروین اعتصامی",
+    "en": "Parvin E'tesami Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 25
+    },
+    "fa": "هزارهٔ شاهنامه، هزارمین سالگرد پایان سرایش شاهنامهٔ فرودسی",
+    "en": "Shahnameh Completion Anniversary",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "chaharshanbeSuri"
+    },
+    "fa": "چهارشنبه سوری، جشن شب چهارشنبه آخر سال",
+    "en": "Chaharshanbe Suri (Eve of Last Wednesday)",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 12,
+      "day": 29
+    },
+    "fa": "روز ملی شدن صنعت نفت ایران (۱۳۲۹)",
+    "en": "Oil Nationalization Day",
+    "category": "cultural",
+    "holiday": true
+  }
+]

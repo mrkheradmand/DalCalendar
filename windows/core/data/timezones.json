@@ -1,0 +1,137 @@
+[
+  {
+    "id": "Asia/Tehran",
+    "fa": "تهران",
+    "en": "Tehran"
+  },
+  {
+    "id": "UTC",
+    "fa": "ساعت جهانی (UTC)",
+    "en": "UTC"
+  },
+  {
+    "id": "Pacific/Honolulu",
+    "fa": "هاوایی — هونولولو",
+    "en": "Hawaii — Honolulu"
+  },
+  {
+    "id": "America/Anchorage",
+    "fa": "آلاسکا — انکوریج",
+    "en": "Alaska — Anchorage"
+  },
+  {
+    "id": "America/Los_Angeles",
+    "fa": "اقیانوس آرام — لس‌آنجلس / ونکوور",
+    "en": "Pacific — Los Angeles / Vancouver"
+  },
+  {
+    "id": "America/Denver",
+    "fa": "کوهستانی — دنور / کلگری",
+    "en": "Mountain — Denver / Calgary"
+  },
+  {
+    "id": "America/Chicago",
+    "fa": "مرکزی — شیکاگو / وینیپگ",
+    "en": "Central — Chicago / Winnipeg"
+  },
+  {
+    "id": "America/New_York",
+    "fa": "شرقی — نیویورک / تورنتو",
+    "en": "Eastern — New York / Toronto"
+  },
+  {
+    "id": "America/Halifax",
+    "fa": "آتلانتیک — هلیفکس",
+    "en": "Atlantic — Halifax"
+  },
+  {
+    "id": "America/St_Johns",
+    "fa": "نیوفاندلند — سنت جانز",
+    "en": "Newfoundland — St. John’s"
+  },
+  {
+    "id": "America/Sao_Paulo",
+    "fa": "سائوپائولو",
+    "en": "São Paulo"
+  },
+  {
+    "id": "Europe/London",
+    "fa": "لندن",
+    "en": "London"
+  },
+  {
+    "id": "Europe/Paris",
+    "fa": "اروپای مرکزی — پاریس / برلین",
+    "en": "Central Europe — Paris / Berlin"
+  },
+  {
+    "id": "Europe/Athens",
+    "fa": "اروپای شرقی — آتن / هلسینکی",
+    "en": "Eastern Europe — Athens / Helsinki"
+  },
+  {
+    "id": "Europe/Istanbul",
+    "fa": "استانبول",
+    "en": "Istanbul"
+  },
+  {
+    "id": "Europe/Moscow",
+    "fa": "مسکو",
+    "en": "Moscow"
+  },
+  {
+    "id": "Asia/Dubai",
+    "fa": "دبی",
+    "en": "Dubai"
+  },
+  {
+    "id": "Asia/Kabul",
+    "fa": "کابل",
+    "en": "Kabul"
+  },
+  {
+    "id": "Asia/Karachi",
+    "fa": "کراچی",
+    "en": "Karachi"
+  },
+  {
+    "id": "Asia/Kolkata",
+    "fa": "هند — کلکته",
+    "en": "India — Kolkata"
+  },
+  {
+    "id": "Asia/Bangkok",
+    "fa": "بانکوک",
+    "en": "Bangkok"
+  },
+  {
+    "id": "Asia/Singapore",
+    "fa": "سنگاپور",
+    "en": "Singapore"
+  },
+  {
+    "id": "Asia/Shanghai",
+    "fa": "پکن / شانگهای",
+    "en": "Beijing / Shanghai"
+  },
+  {
+    "id": "Asia/Tokyo",
+    "fa": "توکیو",
+    "en": "Tokyo"
+  },
+  {
+    "id": "Asia/Seoul",
+    "fa": "سئول",
+    "en": "Seoul"
+  },
+  {
+    "id": "Australia/Sydney",
+    "fa": "سیدنی",
+    "en": "Sydney"
+  },
+  {
+    "id": "Pacific/Auckland",
+    "fa": "اوکلند",
+    "en": "Auckland"
+  }
+]

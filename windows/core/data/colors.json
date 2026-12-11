@@ -1,0 +1,142 @@
+[
+  {
+    "id": "cobalt",
+    "en": "Cobalt blue",
+    "fa": "آبی کبالت",
+    "hex": "#007AFF",
+    "rgb": 31487
+  },
+  {
+    "id": "sky",
+    "en": "Sky blue",
+    "fa": "آبی آسمانی",
+    "hex": "#339CFF",
+    "rgb": 3382527
+  },
+  {
+    "id": "cyan",
+    "en": "Cyan",
+    "fa": "فیروزه‌ای روشن",
+    "hex": "#00A7D1",
+    "rgb": 42961
+  },
+  {
+    "id": "teal",
+    "en": "Teal",
+    "fa": "سبزآبی",
+    "hex": "#008577",
+    "rgb": 34167
+  },
+  {
+    "id": "emerald",
+    "en": "Emerald",
+    "fa": "زمردی",
+    "hex": "#008F5D",
+    "rgb": 36701
+  },
+  {
+    "id": "leaf",
+    "en": "Leaf green",
+    "fa": "سبز برگی",
+    "hex": "#54852C",
+    "rgb": 5539116
+  },
+  {
+    "id": "olive",
+    "en": "Lime olive",
+    "fa": "زیتونی روشن",
+    "hex": "#788400",
+    "rgb": 7898112
+  },
+  {
+    "id": "indigo",
+    "en": "Indigo",
+    "fa": "نیلی",
+    "hex": "#4A55D4",
+    "rgb": 4871636
+  },
+  {
+    "id": "violet",
+    "en": "Violet",
+    "fa": "بنفش",
+    "hex": "#7846D0",
+    "rgb": 7882448
+  },
+  {
+    "id": "lavender",
+    "en": "Lavender",
+    "fa": "اسطوخودوسی",
+    "hex": "#9C65D5",
+    "rgb": 10249685
+  },
+  {
+    "id": "amber",
+    "en": "Amber",
+    "fa": "کهربایی",
+    "hex": "#BC7C00",
+    "rgb": 12352512
+  },
+  {
+    "id": "marigold",
+    "en": "Marigold",
+    "fa": "زرد طلایی",
+    "hex": "#AF8C00",
+    "rgb": 11504640
+  },
+  {
+    "id": "burntOrange",
+    "en": "Burnt orange",
+    "fa": "نارنجی سوخته",
+    "hex": "#CA5900",
+    "rgb": 13261056
+  },
+  {
+    "id": "coral",
+    "en": "Coral",
+    "fa": "مرجانی",
+    "hex": "#CF5149",
+    "rgb": 13586761
+  },
+  {
+    "id": "crimson",
+    "en": "Crimson",
+    "fa": "قرمز سیر",
+    "hex": "#C33452",
+    "rgb": 12792914
+  },
+  {
+    "id": "rose",
+    "en": "Rose",
+    "fa": "صورتی گل‌رز",
+    "hex": "#B84578",
+    "rgb": 12076408
+  },
+  {
+    "id": "plum",
+    "en": "Plum",
+    "fa": "آلویی",
+    "hex": "#8B438E",
+    "rgb": 9126798
+  },
+  {
+    "id": "bronze",
+    "en": "Bronze",
+    "fa": "برنزی",
+    "hex": "#99613A",
+    "rgb": 10051898
+  },
+  {
+    "id": "slate",
+    "en": "Slate",
+    "fa": "خاکستری آبی",
+    "hex": "#516880",
+    "rgb": 5335168
+  },
+  {
+    "id": "graphite",
+    "en": "Graphite",
+    "fa": "گرافیتی",
+    "hex": "#40454C",
+    "rgb": 4212044
+  }
+]
