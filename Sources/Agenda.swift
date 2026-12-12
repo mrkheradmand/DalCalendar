@@ -177,6 +177,8 @@ struct StandardTimeZone: Identifiable, Hashable {
     @Published var appearance: String { didSet { save(appearance,"appearance"); applyAppearance() } }
     @Published var persianPrimary: Bool { didSet { save(persianPrimary,"persianPrimary") } }
     @Published var menuBarDateFormat: MenuBarDateFormat { didSet { save(menuBarDateFormat.rawValue,"menuBarDateFormat") } }
+    @Published var menuBarShowTime: Bool { didSet { save(menuBarShowTime,"menuBarShowTime") } }
+    @Published var menuBarShowAMPM: Bool { didSet { save(menuBarShowAMPM,"menuBarShowAMPM") } }
     @Published var menuBarAgendaIndicator: MenuBarAgendaIndicator { didSet { save(menuBarAgendaIndicator.rawValue,"menuBarAgendaIndicator") } }
     @Published var countdownColor: CountdownColor { didSet { save(countdownColor.rawValue,"countdownColor") } }
     @Published var darkCountdownCard: Bool { didSet { save(darkCountdownCard,"darkCountdownCard") } }
@@ -235,6 +237,8 @@ struct StandardTimeZone: Identifiable, Hashable {
         appearance = checkpoint ? "light" : d.string(forKey:"appearance") ?? "system"
         persianPrimary = checkpoint || (d.object(forKey:"persianPrimary") as? Bool ?? true)
         menuBarDateFormat = checkpoint ? .day : d.string(forKey:"menuBarDateFormat").flatMap(MenuBarDateFormat.init(rawValue:)) ?? .day
+        menuBarShowTime = !checkpoint && d.bool(forKey:"menuBarShowTime")
+        menuBarShowAMPM = checkpoint || (d.object(forKey:"menuBarShowAMPM") as? Bool ?? true)
         menuBarAgendaIndicator = checkpoint ? .doubleDot : d.string(forKey:"menuBarAgendaIndicator").flatMap(MenuBarAgendaIndicator.init(rawValue:)) ?? .doubleDot
         countdownColor = checkpoint ? .cobalt : d.string(forKey:"countdownColor").flatMap(CountdownColor.init(rawValue:)) ?? .cobalt
         darkCountdownCard = !checkpoint && d.bool(forKey:"darkCountdownCard")
@@ -327,6 +331,14 @@ struct StandardTimeZone: Identifiable, Hashable {
     var today: CivilDay { checkpoint ? CivilDay(2026,11,30) : CivilDay(Date(),zone:zone) }
     var primary: Calendar.Identifier { persianPrimary ? .persian : .gregorian }
     var menuBarDate: String { menuBarDateFormat.display(today,primary:primary) }
+    func menuBarDisplay(now: Date = Date()) -> String {
+        guard menuBarShowTime else { return menuBarDate }
+        let fmt = DateFormatter()
+        fmt.locale = Locale(identifier: "en_US_POSIX")
+        fmt.timeZone = zone
+        fmt.dateFormat = menuBarShowAMPM ? "h:mm a" : "HH:mm"
+        return "\(menuBarDate) \(fmt.string(from: now))"
+    }
 }
 
 struct LocalBackup: Codable {

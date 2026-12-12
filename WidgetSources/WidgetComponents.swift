@@ -722,7 +722,7 @@ struct WidgetMonthGridView: View {
         VStack(spacing: rowSpacing) {
             HStack(spacing: 0) {
                 ForEach(Array(headers.enumerated()), id: \.offset) { idx, label in
-                    let isWknd = primary == .persian ? idx == 0 : (idx == 0 || idx == 6)
+                    let isWknd = primary == .persian && idx == 0
                     Text(label)
                         .font(WidgetFont.bold(isDense ? 8 : (compact ? 8.5 : (expanded ? 10 : 9))))
                         .foregroundStyle(isWknd ? theme.holiday.opacity(0.85) : .secondary)

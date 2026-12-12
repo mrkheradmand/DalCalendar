@@ -78,6 +78,9 @@ func subtitle(_ day: CivilDay, primary: Calendar.Identifier) -> String {
 
 enum MenuBarDateFormat: String, CaseIterable, Codable {
     case day, monthDay, yearMonthDay, weekdayDay, weekdayMonthDay, fullDate, bothCalendars
+    case usYearMonthDay, usMonthDay, usWeekdayMonthDay
+    case ukDayMonthYear
+    case isoYearMonthDay, caMonthDayYear
 
     func display(_ date: CivilDay, primary: Calendar.Identifier) -> String {
         let persian = primary == .persian
@@ -102,7 +105,33 @@ enum MenuBarDateFormat: String, CaseIterable, Codable {
         case .bothCalendars:
             let secondary: Calendar.Identifier = persian ? .gregorian : .persian
             return monthAndDay(date,calendar:primary) + " · " + monthAndDay(date,calendar:secondary)
+        case .usYearMonthDay:
+            let ascii = String(format:"%02d/%02d/%04d",parts.month!,parts.day!,parts.year!)
+            return localizedDigits(ascii, persian: persian)
+        case .usMonthDay:
+            let ascii = String(format:"%02d/%02d",parts.month!,parts.day!)
+            return localizedDigits(ascii, persian: persian)
+        case .usWeekdayMonthDay:
+            let weekdays = persian ? persianWeek : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+            let weekday = weekdays[parts.weekday!-1]
+            let month = persian ? persianMonths[parts.month!-1] : westernMonths[parts.month!-1]
+            return "\(weekday), \(month) \(day)"
+        case .ukDayMonthYear:
+            let ascii = String(format:"%02d/%02d/%04d",parts.day!,parts.month!,parts.year!)
+            return localizedDigits(ascii, persian: persian)
+        case .isoYearMonthDay:
+            let ascii = String(format:"%04d-%02d-%02d",parts.year!,parts.month!,parts.day!)
+            return localizedDigits(ascii, persian: persian)
+        case .caMonthDayYear:
+            let month = persian ? persianMonths[parts.month!-1] : westernMonths[parts.month!-1]
+            let year = persian ? digits(parts.year!) : String(parts.year!)
+            return "\(month) \(day), \(year)"
         }
+    }
+
+    private func localizedDigits(_ ascii: String, persian: Bool) -> String {
+        guard persian else { return ascii }
+        return ascii.map { $0.wholeNumberValue.map(digits) ?? String($0) }.joined()
     }
 
     private func monthAndDay(_ date: CivilDay, calendar: Calendar.Identifier) -> String {

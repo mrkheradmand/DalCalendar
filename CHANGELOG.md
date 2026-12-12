@@ -2,6 +2,23 @@
 
 ---
 
+## 1.15.0 (build 88) — 2026-12-12
+
+### Added
+
+- Menu bar settings now include **Show time in menu bar** (displayed to the right of the date) and **Show AM/PM in menu bar** (switches between 12-hour with AM/PM and 24-hour time).
+- Added UK, Canada/ISO, and USA menu bar date formats (`MM/dd/yyyy`, `MM/dd`, `EEE, MMM d`, `dd/MM/yyyy`, `yyyy-MM-dd`, and `MMM d, yyyy`).
+
+### Modified
+
+- Gregorian widget weekday headers no longer highlight Sunday or Saturday in holiday red.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.14.1 (build 87) — 2026-12-12
 
 ### Added

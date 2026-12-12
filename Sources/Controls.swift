@@ -1379,6 +1379,9 @@ struct Preferences: View {
                             Text(verbatim:format.display(today,primary:primary)).tag(format)
                         }
                     }
+                    Toggle(opt.t("نمایش ساعت در نوار منو","Show time in menu bar"),isOn:$opt.menuBarShowTime)
+                    Toggle(opt.t("نمایش AM/PM در نوار منو","Show AM/PM in menu bar"),isOn:$opt.menuBarShowAMPM)
+                        .disabled(!opt.menuBarShowTime)
                     LabeledContent(indicatorTitle) {
                         MenuBarIndicatorPicker(title:indicatorTitle,persian:opt.fa,sample:sample,
                                                selection:$opt.menuBarAgendaIndicator)
@@ -1391,7 +1394,7 @@ struct Preferences: View {
                         .fixedSize(horizontal:false,vertical:true)
                     LabeledContent(opt.t("پیش‌نمایش","Preview")) {
                         HStack(spacing:5 + MenuBarAgendaIndicator.additionalDateSpacing) {
-                            Text(verbatim:opt.menuBarDateFormat.display(today,primary:primary))
+                            Text(verbatim:opt.menuBarDisplay())
                                 .font(vaz(14,bold:true)).monospacedDigit()
                             if let icon = opt.menuBarAgendaIndicator.image(for:sample,persian:opt.fa) {
                                 Image(nsImage:icon).accessibilityHidden(true)

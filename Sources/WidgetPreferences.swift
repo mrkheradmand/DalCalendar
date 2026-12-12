@@ -337,7 +337,7 @@ struct WidgetPreferences: View {
             VStack(spacing: 3) {
                 HStack(spacing: 0) {
                     ForEach(Array(headers.enumerated()), id: \.offset) { idx, label in
-                        let isWknd = primary == .persian ? idx == 0 : (idx == 0 || idx == 6)
+                        let isWknd = primary == .persian && idx == 0
                         Text(label)
                             .font(vaz(8.5, bold: true))
                             .foregroundStyle(isWknd ? holidayColor.opacity(0.88) : .secondary)

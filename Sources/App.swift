@@ -107,7 +107,7 @@ import CoreText
             )
         }
         statusPreferences = options.$menuBarDateFormat.combineLatest(options.$persianPrimary,options.$timeZoneID,options.$menuBarAgendaIndicator)
-            .combineLatest(options.$language)
+            .combineLatest(options.$language,options.$menuBarShowTime,options.$menuBarShowAMPM)
             .dropFirst()
             .sink { [weak self] _ in
                 // Published properties emit before assignment.
@@ -187,7 +187,7 @@ import CoreText
             reminderDay = options.today; reminderZone = options.zone.identifier; reminders.refresh(agenda,options:options); scheduleWidgetSync()
         }
         guard let button = status.button else { return }
-        let value = options.menuBarDate
+        let value = options.menuBarDisplay()
         if button.attributedTitle.string != value {
             button.attributedTitle = NSAttributedString(string:value,attributes:[.font:NSFont(name:"Vazirmatn-Bold",size:15) ?? NSFont.menuBarFont(ofSize:15)])
         }
