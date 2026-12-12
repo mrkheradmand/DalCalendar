@@ -43,9 +43,11 @@ import Foundation
         precondition(CivilDay(2028,12,31).yearProgress(.gregorian).remaining == 1)
         let formats = MenuBarDateFormat.allCases
         precondition(formats.map { $0.display(decFirst,primary:.gregorian) } ==
-            ["1","Dec 1","2026/12/01","Tue 1","Tue Dec 1","Tue, Dec 1, 2026","Dec 1 · ۱۰ آذر"])
+            ["1","Dec 1","2026/12/01","Tue 1","Tue Dec 1","Tue, Dec 1, 2026","Dec 1 · ۱۰ آذر",
+             "12/01/2026","12/01","Tue, Dec 1","01/12/2026","2026-12-01","Dec 1, 2026"])
         precondition(formats.map { $0.display(decFirst,primary:.persian) } ==
-            ["۱۰","۱۰ آذر","۱۴۰۵/۰۹/۱۰","سه‌شنبه ۱۰","سه‌شنبه ۱۰ آذر","سه‌شنبه ۱۰ آذر ۱۴۰۵","۱۰ آذر · Dec 1"])
+            ["۱۰","۱۰ آذر","۱۴۰۵/۰۹/۱۰","سه‌شنبه ۱۰","سه‌شنبه ۱۰ آذر","سه‌شنبه ۱۰ آذر ۱۴۰۵","۱۰ آذر · Dec 1",
+             "۰۹/۱۰/۱۴۰۵","۰۹/۱۰","سه‌شنبه, آذر ۱۰","۱۰/۰۹/۱۴۰۵","۱۴۰۵-۰۹-۱۰","آذر ۱۰, ۱۴۰۵"])
 
         func persianDay(_ y: Int, _ m: Int, _ d: Int) -> CivilDay {
             CivilDay(CivilDay.calendar(.persian).date(from: DateComponents(year: y, month: m, day: d, hour: 12))!)
