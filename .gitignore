@@ -3,6 +3,7 @@ developer_docs/
 build/
 generated_images/
 AGENTS.md
+!/windows/AGENTS.md
 PLAN.md
 .DS_Store
 BACKUP_REPO_DalCalendar/

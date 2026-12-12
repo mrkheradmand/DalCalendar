@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { build } from 'vite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,10 +6,12 @@ import { ensureAppIcons } from '../electron/icons.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(__dirname, '..');
+const windowsVersion = readFileSync(path.resolve(appRoot, '../VERSION'), 'utf8').trim();
 
 async function bundleNodeEntry(entryName, outFileName) {
   await build({
     configFile: false,
+    define: { __DAL_WINDOWS_VERSION__: JSON.stringify(windowsVersion) },
     logLevel: 'silent',
     build: {
       outDir: path.join(appRoot, 'dist-electron'),

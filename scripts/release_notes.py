@@ -7,7 +7,6 @@ from pathlib import Path
 
 
 VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
-TAG = re.compile(rf"v({VERSION})")
 HEADING = re.compile(rf"^## ({VERSION}) \(build [1-9][0-9]*\) — .+$", re.MULTILINE)
 SUBSECTION = re.compile(r"^### (Added|Modified|Removed)\s*$", re.MULTILINE)
 SECTIONS = ("Added", "Modified", "Removed")
@@ -50,10 +49,11 @@ def collect_sections(entry):
     return buckets
 
 
-def release_notes(tag, changelog, release_pages):
-    current_tag = TAG.fullmatch(tag)
+def release_notes(tag, changelog, release_pages, tag_prefix="v"):
+    tag_pattern = re.compile(rf"{re.escape(tag_prefix)}({VERSION})")
+    current_tag = tag_pattern.fullmatch(tag)
     if not current_tag:
-        raise ValueError(f"Expected a vX.Y.Z release tag, got {tag!r}.")
+        raise ValueError(f"Expected a {tag_prefix}X.Y.Z release tag, got {tag!r}.")
     current = version_number(current_tag)
 
     earlier_releases = []
@@ -61,7 +61,7 @@ def release_notes(tag, changelog, release_pages):
         for release in page:
             if release["draft"] or release["prerelease"] or not release["published_at"]:
                 continue
-            match = TAG.fullmatch(release["tag_name"])
+            match = tag_pattern.fullmatch(release["tag_name"])
             if match and (version := version_number(match)) < current:
                 earlier_releases.append(version)
     previous = max(earlier_releases, default=None)
@@ -84,7 +84,7 @@ def release_notes(tag, changelog, release_pages):
                         combined[name].append(item)
 
     heading_line = (
-        f"## Changes since v{'.'.join(map(str, previous))}:"
+        f"## Changes since {tag_prefix}{'.'.join(map(str, previous))}:"
         if previous is not None
         else "## Changes since last release:"
     )
@@ -97,6 +97,7 @@ def release_notes(tag, changelog, release_pages):
 
 if __name__ == "__main__":
     try:
-        print(release_notes(sys.argv[1], Path(sys.argv[2]).read_text(encoding="utf-8"), json.load(sys.stdin)))
+        tag_prefix = sys.argv[3] if len(sys.argv) > 3 else "v"
+        print(release_notes(sys.argv[1], Path(sys.argv[2]).read_text(encoding="utf-8"), json.load(sys.stdin), tag_prefix))
     except ValueError as error:
         sys.exit(str(error))

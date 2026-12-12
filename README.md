@@ -8,7 +8,7 @@ See what’s on today, plan a recurring task, or convert a date without opening 
 
 *Product mockup based on the DalCalendar interface.*
 
-**Version 1.14.0 · build 86**
+**Version 1.14.1 · build 87**
 
 The macOS app requires **macOS 27 or later** on an **Apple silicon Mac**.
 
@@ -26,7 +26,9 @@ The disk image also includes [the installation note](Install.txt), which has a T
 
 ### Windows
 
-For releases built with the combined workflow, download and run `DalCalendar-<version>-windows-x64.exe` from the same GitHub Release. The standalone EXE uses the Microsoft Edge WebView2 Runtime.
+Download and run `DalCalendar-<version>-windows-x64.exe` from a Windows release on GitHub. Windows releases use `windows-vX.Y.Z` tags and have their own version schedule. The standalone EXE uses the Microsoft Edge WebView2 Runtime.
+
+See the [Windows changelog](windows/CHANGELOG.md) for Windows version and build history.
 
 ## Get started
 

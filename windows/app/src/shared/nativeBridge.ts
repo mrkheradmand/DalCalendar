@@ -1,3 +1,4 @@
+import { checkWindowsUpdates } from './windowsUpdates';
 import {
   Agenda,
   applyLocalBackup,
@@ -389,16 +390,9 @@ export function installDalBridgeIfNeeded(): void {
     checkForUpdates: async () => {
       try {
         const { appVersion } = await rpc<{ appVersion: string }>('getHostInfo');
-        const r = await fetch('https://api.github.com/repos/mrkheradmand/DalCalendar/releases/latest', {
-          headers: { Accept: 'application/vnd.github+json' },
-        });
-        if (!r.ok) return { status: 'failed' };
-        const json = (await r.json()) as { tag_name?: string; html_url?: string };
-        const tag = (json.tag_name ?? '').replace(/^v/i, '');
-        const url = json.html_url ?? 'https://github.com/mrkheradmand/DalCalendar/releases';
-        const available = Boolean(tag && tag !== appVersion);
-        if (available) void rpc('openExternal', { url });
-        return { status: available ? 'available' : 'current', latestVersion: tag || appVersion, url };
+        const result = await checkWindowsUpdates(appVersion);
+        if (result.status === 'available') void rpc('openExternal', { url: result.url });
+        return result;
       } catch {
         return { status: 'failed' };
       }

@@ -5,11 +5,15 @@ $stageDir = Join-Path $root 'stage'
 $outDir = Join-Path $root 'out'
 $wvDir = Join-Path $root 'vendor\webview2'
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$manifestPath = Join-Path $root '..\..\Info.plist'
-[xml]$manifest = Get-Content -Raw -LiteralPath $manifestPath
-$version = $manifest.SelectSingleNode('/plist/dict/key[.="CFBundleShortVersionString"]/following-sibling::*[1][self::string]').InnerText
+$versionPath = Join-Path $root '..\VERSION'
+$version = (Get-Content -Raw -LiteralPath $versionPath).Trim()
 if ($version -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
-  throw "Invalid release version in $manifestPath"
+  throw "Invalid release version in $versionPath"
+}
+$buildPath = Join-Path $root '..\BUILD'
+$build = (Get-Content -Raw -LiteralPath $buildPath).Trim()
+if ($build -notmatch '^[1-9][0-9]*$' -or [int]$build -gt 65534) {
+  throw "Build number in $buildPath must be a positive .NET assembly version component."
 }
 
 if (-not (Test-Path $csc)) {
@@ -61,7 +65,7 @@ Compress-Archive -Path "$stageDir\*" -DestinationPath $payloadZip -CompressionLe
 
 Write-Host '3. Compiling standalone single-file DalCalendar.exe...'
 $versionSource = Join-Path $stageDir 'ReleaseVersion.cs'
-"[assembly: System.Reflection.AssemblyVersion(`"${version}.0`")]" | Set-Content -Encoding ascii $versionSource
+"[assembly: System.Reflection.AssemblyVersion(`"${version}.${build}`")]" | Set-Content -Encoding ascii $versionSource
 & $csc `
   /nologo `
   /target:winexe `

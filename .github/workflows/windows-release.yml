@@ -2,12 +2,20 @@ name: Windows Release Build
 
 on:
   workflow_dispatch:
-  workflow_call:
   push:
+    tags:
+      - 'windows-v*'
     branches:
       - windows-widget
     paths:
       - 'windows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-windows:
@@ -17,6 +25,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Validate release tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw windows/VERSION).Trim()
+          if ($version -notmatch '^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$' -or $env:GITHUB_REF_NAME -cne "windows-v$version") {
+            throw "Release tag must match windows-v plus the version in windows/VERSION."
+          }
       - name: Run Core Parity Tests
         working-directory: windows
         run: npm test
@@ -39,3 +55,67 @@ jobs:
             windows/native-win/out/DalCalendar.exe
             windows/native-win/out/DalCalendar.exe.sha256
           if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/windows-v')
+    needs: build-windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: DalCalendar-Windows-SingleFile
+          path: ${{ runner.temp }}/windows-release
+      - name: Publish verified Windows release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          version="${tag#windows-v}"
+          build=$(< windows/BUILD)
+          notes="$RUNNER_TEMP/windows-release-notes.md"
+          heading=$(awk '/^## / { print; exit }' windows/CHANGELOG.md)
+          prefix="## $version (build $build) — "
+          if [[ "$heading" != "$prefix"* || ! "${heading#"$prefix"}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::Expected Windows changelog heading: ${prefix}YYYY-MM-DD"
+            exit 1
+          fi
+          entry=$(awk '/^## / { if (found++) exit; next } found { print }' windows/CHANGELOG.md)
+          for section in Added Modified Removed; do
+            grep -Fxq "### $section" <<< "$entry"
+          done
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" |
+            python3 scripts/release_notes.py "$tag" windows/CHANGELOG.md windows-v > "$notes"
+
+          cd "$RUNNER_TEMP/windows-release"
+          sha256sum -c DalCalendar.exe.sha256
+          exe="DalCalendar-$version-windows-x64.exe"
+          mv DalCalendar.exe "$exe"
+          sha256sum "$exe" > "$exe.sha256"
+
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == false ]]; then
+              echo "Release $tag is already published."
+              exit 0
+            fi
+          else
+            gh release create "$tag" --verify-tag --draft --latest=false \
+              --title "DalCalendar for Windows $version" --notes-file "$notes"
+          fi
+
+          gh release upload "$tag" --clobber "$exe" "$exe.sha256"
+          downloaded=$(mktemp -d)
+          gh release download "$tag" --dir "$downloaded" --pattern "$exe" --pattern "$exe.sha256"
+          cmp "$exe.sha256" "$downloaded/$exe.sha256"
+          (cd "$downloaded" && sha256sum -c "$exe.sha256")
+
+          release_id=$(gh release view "$tag" --json databaseId --jq .databaseId)
+          gh api "repos/$GH_REPO/releases/$release_id" --method PATCH \
+            -F draft=false -f make_latest=false --jq .html_url

@@ -2,6 +2,22 @@
 
 ---
 
+## 1.14.1 (build 87) — 2026-12-12
+
+### Added
+
+- No additions.
+
+### Modified
+
+- macOS releases now build and publish independently of Windows and continue to provide Sparkle updates.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.14.0 (build 86) — 2026-12-11
 
 ### Added

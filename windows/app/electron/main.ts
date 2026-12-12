@@ -1,3 +1,4 @@
+import { checkWindowsUpdates } from '../src/shared/windowsUpdates.ts';
 import {
   app,
   BrowserWindow,
@@ -62,8 +63,8 @@ export interface PlacedWidgetInstance {
   analogClockCityId: string;
 }
 
-const APP_VERSION = '1.12.1';
-const GITHUB_RELEASES_API = 'https://api.github.com/repos/mrkheradmand/DalCalendar/releases/latest';
+declare const __DAL_WINDOWS_VERSION__: string;
+const APP_VERSION = __DAL_WINDOWS_VERSION__;
 
 const dataDir = defaultWindowsDataDir();
 const optionsPath = path.join(dataDir, 'options.json');
@@ -821,20 +822,9 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('dal:check-updates', async () => {
     try {
-      const r = await fetch(GITHUB_RELEASES_API, {
-        headers: { 'User-Agent': `DalCalendar/${APP_VERSION}`, Accept: 'application/vnd.github+json' },
-      });
-      if (!r.ok) return { status: 'failed' };
-      const json = (await r.json()) as { tag_name?: string; html_url?: string };
-      const tag = (json.tag_name ?? '').replace(/^v/i, '');
-      const url = json.html_url ?? 'https://github.com/mrkheradmand/DalCalendar/releases';
-      const available = Boolean(tag && tag !== APP_VERSION);
-      if (available) void shell.openExternal(url);
-      return {
-        status: available ? 'available' : 'current',
-        latestVersion: tag || APP_VERSION,
-        url,
-      };
+      const result = await checkWindowsUpdates(APP_VERSION);
+      if (result.status === 'available') void shell.openExternal(result.url);
+      return result;
     } catch {
       return { status: 'failed' };
     }
