@@ -4,6 +4,7 @@ import ServiceManagement
 
 struct ItemEditor: View {
     private enum TimeField: Hashable { case event, reminder }
+    private enum Confirmation { case removal, scope(deleting: Bool) }
     @ObservedObject var opt: Options
     @ObservedObject var agenda: Agenda
     @State var item: AgendaItem
@@ -15,7 +16,9 @@ struct ItemEditor: View {
     @State private var missingMenuOpen = false
     @State private var destMenuOpen = false
     @State private var endDateOpen = false
-    @State private var deletePrompt = false
+    @State private var confirmationOpen = false
+    @State private var confirmation = Confirmation.removal
+    @State private var closeAfterConfirmation = false
     @FocusState private var focus: Bool
     @Environment(\.displayScale) private var displayScale
     @Environment(\.colorScheme) private var colorScheme
@@ -25,8 +28,6 @@ struct ItemEditor: View {
     @ObservedObject private var reminders = AgendaReminders.shared
     @State private var destinationCalendarID = ""
     let original: AgendaItem
-    @State private var rangePrompt = false
-    @State private var deleting = false
     private let onSize: (CGSize, Bool) -> Void
     let close: () -> Void
     private var isExisting: Bool { item.apple != nil || agenda.items.contains(where:{$0.id == item.id}) }
@@ -55,16 +56,24 @@ struct ItemEditor: View {
             return
         }
         if isRecurringAppleEvent && repeatChanged {
-            deleting = false
             finish(.future)
             return
         }
-        if original.occurrenceDay != nil || isRecurringAppleEvent { deleting = false; rangePrompt = true }
+        if original.occurrenceDay != nil || isRecurringAppleEvent { confirm(.scope(deleting:false)) }
         else { finish(.series) }
     }
-    func finish(_ range: EditRange) {
-        agenda.edit(item,original:original,range:range,delete:deleting)
-        if agenda.problem == nil { close() } else { deleting = false }
+    private func confirm(_ prompt: Confirmation) {
+        confirmation = prompt
+        confirmationOpen = true
+    }
+    func finish(_ range: EditRange, delete: Bool = false) {
+        agenda.edit(item,original:original,range:range,delete:delete)
+        if confirmationOpen {
+            closeAfterConfirmation = agenda.problem == nil
+            confirmationOpen = false
+        } else if agenda.problem == nil {
+            close()
+        }
     }
     private let railWidth: CGFloat = 76
     private let formWidth: CGFloat = 424
@@ -163,60 +172,113 @@ struct ItemEditor: View {
             alertMenuOpen = false
             if item.reminderMinutes != nil { item.reminderMinutes = now ? 15 : 540 }
         }
-        .confirmationDialog(opt.t("دامنهٔ تغییر","Apply to"),isPresented:$rangePrompt,titleVisibility:.visible) {
-            Button(opt.t("فقط این مورد","This occurrence")) { finish(.occurrence) }
-            Button(opt.t("این مورد و بعد از آن","This and future occurrences")) { finish(.future) }
-            if !isRecurringAppleEvent {
-                Button(opt.t("تمام مجموعه","Entire series")) { finish(.series) }
-            }
-            Button(opt.t("انصراف","Cancel"),role:.cancel) { deleting = false }
-        }
-        .confirmationDialog(deleteDialogTitle,isPresented:$deletePrompt,titleVisibility:.visible) {
-            if isRecurringAppleEvent {
-                Button(opt.t("حذف فقط همین نوبت","Delete Only This Occurrence"),role:.destructive) {
-                    guard !deleting else { return }
-                    deleting = true
-                    finish(.occurrence)
-                }
-                Button(opt.t("حذف این نوبت و نوبت‌های بعدی","Delete This and Future Occurrences"),role:.destructive) {
-                    guard !deleting else { return }
-                    deleting = true
-                    finish(.future)
-                }
-            } else {
-                Button(opt.t("حذف","Delete"),role:.destructive) {
-                    guard !deleting else { return }
-                    deleting = true
-                    if original.occurrenceDay != nil { rangePrompt = true } else { finish(.series) }
-                }
-            }
-            Button(opt.t("انصراف","Cancel"),role:.cancel) { }
-        } message: {
-            Text(deleteDialogMessage)
+        .sheet(isPresented:$confirmationOpen,onDismiss:{
+            guard closeAfterConfirmation else { return }
+            closeAfterConfirmation = false
+            close()
+        }) {
+            editorConfirmation
         }
     }
+
+    private var editorConfirmation: some View {
+        VStack(alignment:.leading,spacing:16) {
+            switch confirmation {
+            case .removal:
+                ViewThatFits(in:.vertical) {
+                    removalConfirmationText.fixedSize(horizontal:false,vertical:true)
+                    ScrollView { removalConfirmationText }
+                }
+                .frame(maxHeight:200)
+            case .scope:
+                Text(opt.t("دامنهٔ تغییر","Apply to"))
+                    .font(vaz(14,bold:true))
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth:.infinity,alignment:.leading)
+            }
+
+            VStack(spacing:6) {
+                switch confirmation {
+                case .removal:
+                    if isRecurringAppleEvent {
+                        confirmationButton(opt.t("حذف فقط همین نوبت","Delete Only This Occurrence"),role:.destructive) {
+                            finish(.occurrence,delete:true)
+                        }
+                        confirmationButton(opt.t("حذف این نوبت و نوبت‌های بعدی","Delete This and Future Occurrences"),role:.destructive) {
+                            finish(.future,delete:true)
+                        }
+                    } else {
+                        confirmationButton(opt.t("حذف","Delete"),role:.destructive) {
+                            if original.occurrenceDay != nil { confirm(.scope(deleting:true)) }
+                            else { finish(.series,delete:true) }
+                        }
+                    }
+                case .scope(let deleting):
+                    let role: ButtonRole? = deleting ? .destructive : nil
+                    confirmationButton(opt.t("فقط این مورد","This occurrence"),role:role) { finish(.occurrence,delete:deleting) }
+                    confirmationButton(opt.t("این مورد و بعد از آن","This and future occurrences"),role:role) { finish(.future,delete:deleting) }
+                    if !isRecurringAppleEvent {
+                        confirmationButton(opt.t("تمام مجموعه","Entire series"),role:role) { finish(.series,delete:deleting) }
+                    }
+                }
+                confirmationButton(opt.t("انصراف","Cancel"),role:.cancel) { confirmationOpen = false }
+                    .keyboardShortcut(.cancelAction)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+        }
+        .padding(18)
+        .frame(width:290)
+        // The native sheet keeps its initial height when local removal advances to scope.
+        .frame(minHeight:original.occurrenceDay == nil ? nil : 220)
+        .presentationSizing(.fitted)
+        .environment(\.layoutDirection,opt.fa ? .rightToLeft : .leftToRight)
+    }
+
+    private var removalConfirmationText: some View {
+        VStack(alignment:.leading,spacing:8) {
+            Text(deleteDialogTitle).font(vaz(14,bold:true)).accessibilityAddTraits(.isHeader)
+            Text(deleteDialogMessage).font(vaz(12)).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth:.infinity,alignment:.leading)
+    }
+
+    private func confirmationButton(_ title: String, role: ButtonRole? = nil, action: @escaping () -> Void) -> some View {
+        Button(role:role) {
+            guard confirmationOpen else { return }
+            action()
+        } label:{
+            Text(title).font(vaz(12)).multilineTextAlignment(.center)
+                .frame(maxWidth:.infinity)
+        }
+        .tint(role == .destructive ? .red : nil)
+    }
+
     private var deleteDialogTitle: String {
         let name = original.title.trimmingCharacters(in:.whitespacesAndNewlines)
         if name.isEmpty { return opt.t("این مورد حذف شود؟","Delete this item?") }
-        return opt.t("«\(name)» حذف شود؟","Delete “\(name)”?")
+        return opt.t("«\(isolated(name))» حذف شود؟","Delete “\(isolated(name))”?")
     }
     private var deleteDialogMessage: String {
         if let link = original.apple {
+            let name = isolated(link.displayName)
             if link.kind == .event {
                 if link.recurring {
                     return opt.t(
-                        "این رویداد در تقویم «\(link.displayName)» تکراری است. کدام نوبت‌ها حذف شوند؟",
-                        "This is a repeating event in “\(link.displayName)”. Which occurrences do you want to delete?"
+                        "این رویداد در تقویم «\(name)» تکراری است. کدام نوبت‌ها حذف شوند؟",
+                        "This is a repeating event in “\(name)”. Which occurrences do you want to delete?"
                     )
                 }
                 return opt.t(
-                    "این رویداد از تقویم «\(link.displayName)» در تقویم مک حذف می‌شود.",
-                    "This will delete this event from “\(link.displayName)” in macOS Calendar."
+                    "این رویداد از تقویم «\(name)» در تقویم مک حذف می‌شود.",
+                    "This will delete this event from “\(name)” in macOS Calendar."
                 )
             }
             return opt.t(
-                "این یادآور از فهرست «\(link.displayName)» در یادآورهای مک حذف می‌شود.",
-                "This will delete this reminder from “\(link.displayName)” in macOS Reminders."
+                "این یادآور از فهرست «\(name)» در یادآورهای مک حذف می‌شود.",
+                "This will delete this reminder from “\(name)” in macOS Reminders."
             )
         }
         return opt.t(
@@ -224,6 +286,7 @@ struct ItemEditor: View {
             "This will remove this item from DalCalendar on this Mac."
         )
     }
+    private func isolated(_ text: String) -> String { "\u{2068}\(text)\u{2069}" }
     private var charcoalRail: some View {
         VStack(spacing:10) {
             VStack(spacing:8) {
@@ -233,7 +296,7 @@ struct ItemEditor: View {
             .disabled(item.apple != nil || item.occurrenceDay != nil)
             Spacer(minLength:12)
             if item.apple?.locked != true && isExisting {
-                Button(role:.destructive) { deletePrompt = true } label:{
+                Button(role:.destructive) { confirm(.removal) } label:{
                     Image(systemName:"trash")
                         .font(.system(size:14,weight:.medium))
                         .foregroundStyle(Color.white.opacity(0.82))
@@ -242,7 +305,6 @@ struct ItemEditor: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .disabled(deleting)
                 .help(opt.t("حذف","Delete"))
                 .accessibilityLabel(opt.t("حذف","Delete"))
             }

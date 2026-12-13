@@ -2,6 +2,22 @@
 
 ---
 
+## 1.16.2 (build 94) — 2026-12-13
+
+### Added
+
+- No additions.
+
+### Modified
+
+- Corrected the right-to-left layout of Persian removal and repeat-scope confirmations. Mixed-script event titles and calendar or reminder list names keep their reading order.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.16.1 (build 93) — 2026-12-13
 
 ### Added

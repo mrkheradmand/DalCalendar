@@ -69,7 +69,7 @@ private extension AgendaSearchCategory {
         switch self {
         case .event: opt.t("رویداد","Event")
         case .task: opt.t("کار","Task")
-        case .observance: opt.t("مناسبت‌ها","Observances")
+        case .observance: opt.t("مناسبت‌","Observance")
         }
     }
 

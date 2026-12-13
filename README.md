@@ -8,7 +8,7 @@ See what’s on today, plan a recurring task, or convert a date without opening 
 
 *Product mockup based on the DalCalendar interface.*
 
-**Version 1.16.1 · build 93**
+**Version 1.16.2 · build 94**
 
 The macOS app requires **macOS 27 or later** on an **Apple silicon Mac**.
 
@@ -55,7 +55,7 @@ See the [Windows changelog](windows/CHANGELOG.md) for Windows version and build 
 
 | Feature | How to use it |
 | --- | --- |
-| **Tasks and events** | Switch between **Event** and **Task** in the left charcoal rail, enter a subject (standard macOS shortcuts `⌘C`, `⌘V`, `⌘X`, `⌘A`, `⌘Z`, `⇧⌘Z`, and `⌘W` work in all fields), and choose **All day** or a specific start time for events. Click any existing item to edit or delete it (deletion always confirms the item name and calendar/list). |
+| **Tasks and events** | Switch between **Event** and **Task** in the charcoal rail, enter a subject (standard macOS shortcuts `⌘C`, `⌘V`, `⌘X`, `⌘A`, `⌘Z`, `⇧⌘Z`, and `⌘W` work in all fields), and choose **All day** or a specific start time for events. Click any existing item to edit or delete it. The removal confirmation follows the app’s language direction and shows the item name and its storage location. |
 | **Date picker** | Click the full-date pill (showing day, month, and year) to choose a day in a glass popover anchored beside the button. |
 | **Fast 24-hour time picker** | Click the **hour** or **minute** segment directly in the `HH:MM` pill to type a 24-hour time (`00:00`–`23:59`) with ASCII, Persian, or Arabic digits, press `:` to jump to minutes, let two hour digits auto-advance, or use **Up / Down** arrows to step. Click the blue chevron to pick from the **AM (`0–11`) / PM (`12–23`)** and 5-minute grid. |
 | **Local reminders** | Turn on **Alert** for local (“On this Mac”) items. Tasks and all-day events alert at a chosen time of day; timed events alert at event time or 5, 15, 30, 60 minutes, or 1 day beforehand. Clicking a macOS notification opens the calendar directly on that day. If notifications are blocked in macOS, the editor shows a direct button to **Open Notification Settings**. |
