@@ -42,6 +42,11 @@ import Foundation
         precondition(CivilDay(2028,2,29).yearProgress(.gregorian).remaining == 307)
         precondition(CivilDay(2028,12,31).yearProgress(.gregorian).remaining == 1)
         let formats = MenuBarDateFormat.allCases
+        precondition(MenuBarDateFormat.available(for:.gregorian) == formats)
+        precondition(MenuBarDateFormat.available(for:.persian) == [
+            .day, .monthDay, .usMonthDay, .yearMonthDay, .isoYearMonthDay,
+            .weekdayDay, .weekdayMonthDay, .fullDate, .bothCalendars
+        ])
         precondition(formats.map { $0.display(decFirst,primary:.gregorian) } ==
             ["1","Dec 1","2026/12/01","Tue 1","Tue Dec 1","Tue, Dec 1, 2026","Dec 1 · Azar 10",
              "12/01/2026","12/01","Tue, Dec 1","01/12/2026","2026-12-01","Dec 1, 2026"])

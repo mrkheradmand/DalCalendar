@@ -2,6 +2,22 @@
 
 ---
 
+## 1.16.3 (build 95) — 2026-12-14
+
+### Added
+
+- No additions.
+
+### Modified
+
+- In **Settings → Calendars → Menu Bar → Date Format**, the Persian-primary list now places numeric month/day (`۰۸/۲۹`) third and hyphenated year-month-day (`۱۴۰۵-۰۸-۲۹`) fifth.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.16.2 (build 94) — 2026-12-13
 
 ### Added

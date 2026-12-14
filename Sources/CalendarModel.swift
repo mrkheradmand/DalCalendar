@@ -84,8 +84,8 @@ enum MenuBarDateFormat: String, CaseIterable, Codable {
 
     static func available(for primary: Calendar.Identifier) -> [MenuBarDateFormat] {
         guard primary == .persian else { return allCases }
-        let hiddenInPersian: Set<MenuBarDateFormat> = [.usYearMonthDay, .usWeekdayMonthDay, .ukDayMonthYear, .caMonthDayYear]
-        return allCases.filter { !hiddenInPersian.contains($0) }
+        return [.day, .monthDay, .usMonthDay, .yearMonthDay, .isoYearMonthDay,
+                .weekdayDay, .weekdayMonthDay, .fullDate, .bothCalendars]
     }
 
     func display(_ date: CivilDay, primary: Calendar.Identifier, persian: Bool? = nil) -> String {
