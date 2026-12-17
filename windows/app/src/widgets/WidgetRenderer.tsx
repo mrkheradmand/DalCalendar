@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Globe } from 'lucide-react';
 import { CivilDay, resolveTimeZone, WidgetWorldCityCatalog } from '@dal/core';
-import type { DalAppState, PlacedWidgetInstance } from '../shared/dalTypes';
-import { getWidgetCatalogEntry } from '../shared/widgetCatalog';
+import type { DalAppState, PlacedWidgetInstance, WidgetResizeEdge } from '../shared/dalTypes';
+import { getWidgetCatalogEntry, WIDGET_FAMILY_DIMENSIONS } from '../shared/widgetCatalog';
 import { resolveWidgetTheme } from '../shared/widgetTheme';
 import { WidgetShell } from '../components/WidgetPrimitives';
 import {
@@ -141,6 +141,21 @@ export const WidgetFace: React.FC<{
   }
 };
 
+const RESIZE_HANDLES: Array<{
+  edge: WidgetResizeEdge;
+  cursor: string;
+  style: React.CSSProperties;
+}> = [
+  { edge: 'topLeft', cursor: 'nwse-resize', style: { top: 0, left: 0, width: 12, height: 12 } },
+  { edge: 'topRight', cursor: 'nesw-resize', style: { top: 0, right: 0, width: 12, height: 12 } },
+  { edge: 'bottomLeft', cursor: 'nesw-resize', style: { bottom: 0, left: 0, width: 12, height: 12 } },
+  { edge: 'bottomRight', cursor: 'nwse-resize', style: { bottom: 0, right: 0, width: 14, height: 14 } },
+  { edge: 'top', cursor: 'ns-resize', style: { top: 0, left: 12, right: 12, height: 5 } },
+  { edge: 'bottom', cursor: 'ns-resize', style: { bottom: 0, left: 12, right: 14, height: 5 } },
+  { edge: 'left', cursor: 'ew-resize', style: { left: 0, top: 12, bottom: 12, width: 5 } },
+  { edge: 'right', cursor: 'ew-resize', style: { right: 0, top: 12, bottom: 14, width: 5 } },
+];
+
 export const DesktopWidgetWindow: React.FC<{
   kind: string;
   instanceId: string;
@@ -149,6 +164,11 @@ export const DesktopWidgetWindow: React.FC<{
   const [now, setNow] = useState(() => new Date());
   const [cityPickerOpen, setCityPickerOpen] = useState(false);
   const [cityQuery, setCityQuery] = useState('');
+  const [hovered, setHovered] = useState(false);
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
 
   useEffect(() => {
     const intervalMs = kind === 'DalCalendarWidget24_AnalogClock' ? 1000 : CLOCK_KINDS.has(kind) ? 15_000 : 60_000;
@@ -156,129 +176,197 @@ export const DesktopWidgetWindow: React.FC<{
     return () => clearInterval(timer);
   }, [kind]);
 
+  useEffect(() => {
+    const onResize = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   const { snapshot, systemDark, options, instance } = state;
   const theme = resolveWidgetTheme(snapshot.style, systemDark, options.countdownColor);
   const catalogEntry = getWidgetCatalogEntry(kind);
+  const baseDim = WIDGET_FAMILY_DIMENSIONS[catalogEntry?.family ?? 'small'];
+  const scale = Math.max(0.5, Math.min(viewport.width / baseDim.width, viewport.height / baseDim.height));
   const fa = snapshot.fa;
 
   const padding = kind === 'DalCalendarWidget11_TearOffPoster' ? 8 : 12;
 
   return (
-    <WidgetShell
-      theme={theme}
-      fa={fa}
-      padding={padding}
-      onClickBackground={() => void window.dal.openDeepLink('dalcalendar://today')}
-      onContextMenu={(e) => {
-        e.preventDefault();
-        void window.dal.showWidgetContextMenu(instanceId);
+    <div
+      dir="ltr"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        width: '100vw',
+        height: '100vh',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <WidgetFace kind={kind} state={state} now={now} instance={instance} />
-
-      {catalogEntry?.configurableCities && instance && (
-        <button
-          className="no-drag"
-          title={fa ? 'تغییر شهر ساعت' : 'Choose City'}
-          onClick={(e) => {
-            e.stopPropagation();
-            setCityPickerOpen((v) => !v);
-          }}
-          style={{
-            position: 'absolute',
-            bottom: 8,
-            [fa ? 'left' : 'right']: 8,
-            width: 20,
-            height: 20,
-            borderRadius: 999,
-            border: 'none',
-            background: theme.pillFill,
-            color: theme.textSecondary,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            opacity: 0.72,
+      <div
+        style={{
+          width: baseDim.width,
+          height: baseDim.height,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
+      >
+        <WidgetShell
+          theme={theme}
+          fa={fa}
+          padding={padding}
+          onClickBackground={() => void window.dal.openDeepLink('dalcalendar://today')}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            void window.dal.showWidgetContextMenu(instanceId);
           }}
         >
-          <Globe size={11} />
-        </button>
-      )}
+          <WidgetFace kind={kind} state={state} now={now} instance={instance} />
 
-      {cityPickerOpen && instance && catalogEntry?.configurableCities && (
-        <div
-          className="no-drag"
-          onClick={(e) => e.stopPropagation()}
-          style={{
-            position: 'absolute',
-            inset: 6,
-            borderRadius: 14,
-            background: theme.scheme === 'dark' ? 'rgba(18, 20, 28, 0.96)' : 'rgba(255, 255, 255, 0.97)',
-            border: `1px solid ${theme.cardStroke}`,
-            padding: 8,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 6,
-            zIndex: 20,
-          }}
-        >
-          <div style={{ display: 'flex', gap: 4 }}>
-            <input
-              autoFocus
-              value={cityQuery}
-              onChange={(e) => setCityQuery(e.target.value)}
-              placeholder={fa ? 'جستجوی شهر...' : 'Search city...'}
-              style={{
-                flex: 1,
-                padding: '4px 7px',
-                borderRadius: 7,
-                border: `1px solid ${theme.cardStroke}`,
-                background: theme.cardFill,
-                color: theme.textPrimary,
-                fontSize: 10.5,
-                outline: 'none',
-              }}
-            />
+          {catalogEntry?.configurableCities && instance && (
             <button
-              onClick={() => setCityPickerOpen(false)}
-              style={{ border: 'none', borderRadius: 7, padding: '4px 8px', background: theme.pillFill, color: theme.textPrimary, fontSize: 10, cursor: 'pointer' }}
+              className="no-drag"
+              title={fa ? 'تغییر شهر ساعت' : 'Choose City'}
+              onClick={(e) => {
+                e.stopPropagation();
+                setCityPickerOpen((v) => !v);
+              }}
+              style={{
+                position: 'absolute',
+                bottom: 8,
+                [fa ? 'left' : 'right']: 8,
+                width: 20,
+                height: 20,
+                borderRadius: 999,
+                border: 'none',
+                background: theme.pillFill,
+                color: theme.textSecondary,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                opacity: 0.72,
+              }}
             >
-              ×
+              <Globe size={11} />
             </button>
-          </div>
+          )}
 
-          <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {WidgetWorldCityCatalog.search(cityQuery).slice(0, 25).map((city) => (
-              <button
-                key={city.id}
-                onClick={() => {
-                  if (catalogEntry.configurableCities === 'dualTime') {
-                    void window.dal.updateWidgetInstance(instance.instanceId, { dualTimeCityId: city.id });
-                  } else if (catalogEntry.configurableCities === 'analogClock') {
-                    void window.dal.updateWidgetInstance(instance.instanceId, { analogClockCityId: city.id });
-                  } else {
-                    const next: [string, string, string] = [city.id, instance.worldClockCityIds[1], instance.worldClockCityIds[2]];
-                    void window.dal.updateWidgetInstance(instance.instanceId, { worldClockCityIds: next });
-                  }
-                  setCityPickerOpen(false);
-                }}
-                style={{
-                  textAlign: fa ? 'right' : 'left',
-                  padding: '4px 7px',
-                  borderRadius: 6,
-                  border: 'none',
-                  background: theme.cardFill,
-                  color: theme.textPrimary,
-                  fontSize: 10,
-                  cursor: 'pointer',
-                }}
-              >
-                {fa ? city.fa : city.en} · {city.tz}
-              </button>
-            ))}
-          </div>
-        </div>
+          {cityPickerOpen && instance && catalogEntry?.configurableCities && (
+            <div
+              className="no-drag"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: 'absolute',
+                inset: 6,
+                borderRadius: 14,
+                background: theme.scheme === 'dark' ? 'rgba(18, 20, 28, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+                border: `1px solid ${theme.cardStroke}`,
+                padding: 8,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 6,
+                zIndex: 20,
+              }}
+            >
+              <div style={{ display: 'flex', gap: 4 }}>
+                <input
+                  autoFocus
+                  value={cityQuery}
+                  onChange={(e) => setCityQuery(e.target.value)}
+                  placeholder={fa ? 'جستجوی شهر...' : 'Search city...'}
+                  style={{
+                    flex: 1,
+                    padding: '4px 7px',
+                    borderRadius: 7,
+                    border: `1px solid ${theme.cardStroke}`,
+                    background: theme.cardFill,
+                    color: theme.textPrimary,
+                    fontSize: 10.5,
+                    outline: 'none',
+                  }}
+                />
+                <button
+                  onClick={() => setCityPickerOpen(false)}
+                  style={{ border: 'none', borderRadius: 7, padding: '4px 8px', background: theme.pillFill, color: theme.textPrimary, fontSize: 10, cursor: 'pointer' }}
+                >
+                  ×
+                </button>
+              </div>
+
+              <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+                {WidgetWorldCityCatalog.search(cityQuery).slice(0, 25).map((city) => (
+                  <button
+                    key={city.id}
+                    onClick={() => {
+                      if (catalogEntry.configurableCities === 'dualTime') {
+                        void window.dal.updateWidgetInstance(instance.instanceId, { dualTimeCityId: city.id });
+                      } else if (catalogEntry.configurableCities === 'analogClock') {
+                        void window.dal.updateWidgetInstance(instance.instanceId, { analogClockCityId: city.id });
+                      } else {
+                        const next: [string, string, string] = [city.id, instance.worldClockCityIds[1], instance.worldClockCityIds[2]];
+                        void window.dal.updateWidgetInstance(instance.instanceId, { worldClockCityIds: next });
+                      }
+                      setCityPickerOpen(false);
+                    }}
+                    style={{
+                      textAlign: fa ? 'right' : 'left',
+                      padding: '4px 7px',
+                      borderRadius: 6,
+                      border: 'none',
+                      background: theme.cardFill,
+                      color: theme.textPrimary,
+                      fontSize: 10,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {fa ? city.fa : city.en} · {city.tz}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </WidgetShell>
+      </div>
+
+      {!instance?.locked && RESIZE_HANDLES.map((h) => (
+        <div
+          key={h.edge}
+          className="no-drag"
+          onMouseDown={(e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            e.stopPropagation();
+            void window.dal.startResize(instanceId, h.edge);
+          }}
+          style={{
+            position: 'absolute',
+            zIndex: 30,
+            cursor: h.cursor,
+            ...h.style,
+          }}
+        />
+      ))}
+
+      {!instance?.locked && (
+        <svg
+          width={10}
+          height={10}
+          viewBox="0 0 10 10"
+          style={{
+            position: 'absolute',
+            bottom: 3,
+            right: 3,
+            zIndex: 25,
+            pointerEvents: 'none',
+            opacity: hovered ? 0.55 : 0,
+            transition: 'opacity 150ms ease',
+            color: theme.textSecondary,
+          }}
+        >
+          <path d="M9 3.5L3.5 9M9 6.5L6.5 9" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+        </svg>
       )}
-    </WidgetShell>
+    </div>
   );
 };

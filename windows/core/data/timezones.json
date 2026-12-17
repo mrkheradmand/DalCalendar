@@ -25,6 +25,11 @@
     "en": "Pacific — Los Angeles / Vancouver"
   },
   {
+    "id": "America/Phoenix",
+    "fa": "آریزونا — فینیکس",
+    "en": "Arizona — Phoenix"
+  },
+  {
     "id": "America/Denver",
     "fa": "کوهستانی — دنور / کلگری",
     "en": "Mountain — Denver / Calgary"
@@ -35,9 +40,19 @@
     "en": "Central — Chicago / Winnipeg"
   },
   {
+    "id": "America/Mexico_City",
+    "fa": "مکزیکو سیتی",
+    "en": "Mexico City"
+  },
+  {
     "id": "America/New_York",
     "fa": "شرقی — نیویورک / تورنتو",
     "en": "Eastern — New York / Toronto"
+  },
+  {
+    "id": "America/Bogota",
+    "fa": "بوگوتا / لیما",
+    "en": "Bogotá / Lima"
   },
   {
     "id": "America/Halifax",
@@ -70,6 +85,16 @@
     "en": "Eastern Europe — Athens / Helsinki"
   },
   {
+    "id": "Africa/Cairo",
+    "fa": "قاهره",
+    "en": "Cairo"
+  },
+  {
+    "id": "Africa/Johannesburg",
+    "fa": "ژوهانسبورگ",
+    "en": "Johannesburg"
+  },
+  {
     "id": "Europe/Istanbul",
     "fa": "استانبول",
     "en": "Istanbul"
@@ -78,6 +103,16 @@
     "id": "Europe/Moscow",
     "fa": "مسکو",
     "en": "Moscow"
+  },
+  {
+    "id": "Asia/Riyadh",
+    "fa": "ریاض",
+    "en": "Riyadh"
+  },
+  {
+    "id": "Africa/Nairobi",
+    "fa": "نایروبی",
+    "en": "Nairobi"
   },
   {
     "id": "Asia/Dubai",
@@ -98,6 +133,11 @@
     "id": "Asia/Kolkata",
     "fa": "هند — کلکته",
     "en": "India — Kolkata"
+  },
+  {
+    "id": "Asia/Dhaka",
+    "fa": "داکا",
+    "en": "Dhaka"
   },
   {
     "id": "Asia/Bangkok",
@@ -123,6 +163,16 @@
     "id": "Asia/Seoul",
     "fa": "سئول",
     "en": "Seoul"
+  },
+  {
+    "id": "Australia/Adelaide",
+    "fa": "آدلاید",
+    "en": "Adelaide"
+  },
+  {
+    "id": "Australia/Brisbane",
+    "fa": "بریزبن",
+    "en": "Brisbane"
   },
   {
     "id": "Australia/Sydney",

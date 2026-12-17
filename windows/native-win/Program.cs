@@ -25,6 +25,7 @@ namespace DalCalendarWin
         public string kind { get; set; }
         public int x { get; set; }
         public int y { get; set; }
+        public double scale { get; set; }
         public bool locked { get; set; }
         public bool alwaysOnTop { get; set; }
         public string dualTimeCityId { get; set; }
@@ -36,10 +37,36 @@ namespace DalCalendarWin
     {
         public const int WM_NCLBUTTONDOWN = 0xA1;
         public const int HTCAPTION = 0x2;
+        public const int HTLEFT = 10;
+        public const int HTRIGHT = 11;
+        public const int HTTOP = 12;
+        public const int HTTOPLEFT = 13;
+        public const int HTTOPRIGHT = 14;
+        public const int HTBOTTOM = 15;
+        public const int HTBOTTOMLEFT = 16;
+        public const int HTBOTTOMRIGHT = 17;
+        public const int WM_SIZING = 0x0214;
+        public const int WMSZ_LEFT = 1;
+        public const int WMSZ_RIGHT = 2;
+        public const int WMSZ_TOP = 3;
+        public const int WMSZ_TOPLEFT = 4;
+        public const int WMSZ_TOPRIGHT = 5;
+        public const int WMSZ_BOTTOM = 6;
+        public const int WMSZ_BOTTOMLEFT = 7;
+        public const int WMSZ_BOTTOMRIGHT = 8;
         public const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
         public const int DWMWCP_ROUND = 2;
         public const int DWMWA_SYSTEMBACKDROP_TYPE = 38;
         public const int DWMSBT_TRANSIENTWINDOW = 3;
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
 
         [StructLayout(LayoutKind.Sequential)]
         public struct MARGINS
@@ -90,6 +117,9 @@ namespace DalCalendarWin
         public string InstanceId { get; set; }
         public bool HideInsteadOfClose { get; set; }
         public bool KeepOpenOnDeactivate { get; set; }
+        public int BaseWidth { get; set; }
+        public int BaseHeight { get; set; }
+        public bool ProportionalResize { get; set; }
         private readonly string _initialUrl;
         private readonly CoreWebView2Environment _env;
         private readonly string _distDir;
@@ -149,6 +179,47 @@ namespace DalCalendarWin
         {
             base.OnHandleCreated(e);
             NativeWin32.ApplyGlassAndRoundCorners(Handle);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == NativeWin32.WM_SIZING && ProportionalResize && BaseWidth > 0 && BaseHeight > 0)
+            {
+                var r = (NativeWin32.RECT)Marshal.PtrToStructure(m.LParam, typeof(NativeWin32.RECT));
+                int edge = m.WParam.ToInt32();
+                double rw = Math.Max(1, r.Right - r.Left);
+                double rh = Math.Max(1, r.Bottom - r.Top);
+                double rawScale;
+                if (edge == NativeWin32.WMSZ_TOP || edge == NativeWin32.WMSZ_BOTTOM)
+                {
+                    rawScale = rh / BaseHeight;
+                }
+                else if (edge == NativeWin32.WMSZ_LEFT || edge == NativeWin32.WMSZ_RIGHT)
+                {
+                    rawScale = rw / BaseWidth;
+                }
+                else
+                {
+                    rawScale = Math.Max(rw / BaseWidth, rh / BaseHeight);
+                }
+
+                double s = Math.Max(0.65, Math.Min(2.5, rawScale));
+                int newW = (int)Math.Round(BaseWidth * s);
+                int newH = (int)Math.Round(BaseHeight * s);
+                bool anchorRight = edge == NativeWin32.WMSZ_LEFT || edge == NativeWin32.WMSZ_TOPLEFT || edge == NativeWin32.WMSZ_BOTTOMLEFT;
+                bool anchorBottom = edge == NativeWin32.WMSZ_TOP || edge == NativeWin32.WMSZ_TOPLEFT || edge == NativeWin32.WMSZ_TOPRIGHT;
+
+                if (anchorRight) r.Left = r.Right - newW;
+                else r.Right = r.Left + newW;
+
+                if (anchorBottom) r.Top = r.Bottom - newH;
+                else r.Bottom = r.Top + newH;
+
+                Marshal.StructureToPtr(r, m.LParam, false);
+                m.Result = (IntPtr)1;
+                return;
+            }
+            base.WndProc(ref m);
         }
 
         private async void HostForm_Load(object sender, EventArgs e)
@@ -320,6 +391,27 @@ namespace DalCalendarWin
             }
         }
 
+        private static double ClampWidgetScale(double scale)
+        {
+            if (scale <= 0 || double.IsNaN(scale) || double.IsInfinity(scale)) return 1.0;
+            return Math.Round(Math.Max(0.65, Math.Min(2.5, scale)), 3);
+        }
+
+        private static int ResizeHitTestForEdge(string edge)
+        {
+            switch (edge)
+            {
+                case "left": return NativeWin32.HTLEFT;
+                case "right": return NativeWin32.HTRIGHT;
+                case "top": return NativeWin32.HTTOP;
+                case "topLeft": return NativeWin32.HTTOPLEFT;
+                case "topRight": return NativeWin32.HTTOPRIGHT;
+                case "bottom": return NativeWin32.HTBOTTOM;
+                case "bottomLeft": return NativeWin32.HTBOTTOMLEFT;
+                default: return NativeWin32.HTBOTTOMRIGHT;
+            }
+        }
+
         private static string BuildRouteUrl(string route, Dictionary<string, string> query)
         {
             var sb = new StringBuilder("https://dalcalendar.app/index.html#/?route=");
@@ -454,25 +546,40 @@ namespace DalCalendarWin
         private void SpawnWidgetForm(PlacedWidgetInstance inst)
         {
             string family = WidgetFamilies.ContainsKey(inst.kind) ? WidgetFamilies[inst.kind] : "small";
-            Size dim = FamilyDimensions(family);
+            Size baseDim = FamilyDimensions(family);
+            double scale = ClampWidgetScale(inst.scale);
+            inst.scale = scale;
+            int w = (int)Math.Round(baseDim.Width * scale);
+            int h = (int)Math.Round(baseDim.Height * scale);
             string url = BuildRouteUrl("widget", new Dictionary<string, string>
             {
                 { "instanceId", inst.instanceId },
                 { "kind", inst.kind }
             });
 
-            var form = new HostForm(_env, _distDir, "widget", url, dim.Width, dim.Height, HandleWebMessage)
+            var form = new HostForm(_env, _distDir, "widget", url, w, h, HandleWebMessage)
             {
                 InstanceId = inst.instanceId,
                 ShowInTaskbar = false,
                 TopMost = inst.alwaysOnTop,
-                Location = new Point(inst.x, inst.y)
+                Location = new Point(inst.x, inst.y),
+                BaseWidth = baseDim.Width,
+                BaseHeight = baseDim.Height,
+                ProportionalResize = true
             };
             form.Move += (s, e) =>
             {
                 inst.x = form.Location.X;
                 inst.y = form.Location.Y;
                 SaveLayout();
+            };
+            form.ResizeEnd += (s, e) =>
+            {
+                inst.scale = ClampWidgetScale((double)form.Width / baseDim.Width);
+                inst.x = form.Location.X;
+                inst.y = form.Location.Y;
+                SaveLayout();
+                BroadcastEvent("dal:files-changed", null);
             };
             form.FormClosed += (s, e) => _widgetForms.Remove(inst.instanceId);
             _widgetForms[inst.instanceId] = form;
@@ -627,8 +734,22 @@ namespace DalCalendarWin
                 SaveLayout();
                 BroadcastEvent("dal:files-changed", null);
             };
+            var resetSizeItem = new ToolStripMenuItem(fa ? "بازنشانی اندازه" : "Reset Size")
+            {
+                Enabled = Math.Abs(ClampWidgetScale(inst.scale) - 1.0) > 0.01
+            };
+            resetSizeItem.Click += (s, e) =>
+            {
+                string fam = WidgetFamilies.ContainsKey(inst.kind) ? WidgetFamilies[inst.kind] : "small";
+                Size baseDim = FamilyDimensions(fam);
+                inst.scale = 1.0;
+                sender.Size = baseDim;
+                SaveLayout();
+                BroadcastEvent("dal:files-changed", null);
+            };
             menu.Items.Add(lockItem);
             menu.Items.Add(topItem);
+            menu.Items.Add(resetSizeItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(fa ? "افزودن ویجت دیگر..." : "Add Another Widget...", null, (s, e) => OpenUtility("gallery", null));
             menu.Items.Add(fa ? "تنظیمات ظاهر ویجت‌ها..." : "Customize Widget Style...", null, (s, e) => OpenUtility("settings", new Dictionary<string, string> { { "tab", "widgets" } }));
@@ -748,6 +869,21 @@ namespace DalCalendarWin
                         break;
                     }
 
+                    case "startResize":
+                    {
+                        string instId = args != null && args.ContainsKey("instanceId") ? Convert.ToString(args["instanceId"]) : sender.InstanceId;
+                        var resized = _layout.Find(w => w.instanceId == instId);
+                        if (resized != null && resized.locked) break;
+                        string edge = args != null && args.ContainsKey("edge") ? Convert.ToString(args["edge"]) : "bottomRight";
+                        int ht = ResizeHitTestForEdge(edge);
+                        Point pt = Cursor.Position;
+                        int lParam = (pt.Y << 16) | (pt.X & 0xFFFF);
+                        NativeWin32.ReleaseCapture();
+                        NativeWin32.SendMessage(sender.Handle, NativeWin32.WM_NCLBUTTONDOWN, ht, lParam);
+                        result = true;
+                        break;
+                    }
+
                     case "openWindow":
                     {
                         string route = Convert.ToString(args["route"]);
@@ -786,6 +922,7 @@ namespace DalCalendarWin
                             kind = kind,
                             x = Math.Max(work.Left + 16, work.Left + (work.Width - dim.Width) / 2 + offset),
                             y = Math.Max(work.Top + 16, work.Top + (work.Height - dim.Height) / 2 + offset),
+                            scale = 1.0,
                             locked = false,
                             alwaysOnTop = false,
                             dualTimeCityId = "tehran-ir",
@@ -825,6 +962,17 @@ namespace DalCalendarWin
                                 target.alwaysOnTop = Convert.ToBoolean(patch["alwaysOnTop"]);
                                 HostForm f;
                                 if (_widgetForms.TryGetValue(instId, out f)) f.TopMost = target.alwaysOnTop;
+                            }
+                            if (patch.ContainsKey("scale"))
+                            {
+                                target.scale = ClampWidgetScale(Convert.ToDouble(patch["scale"], CultureInfo.InvariantCulture));
+                                HostForm f;
+                                if (_widgetForms.TryGetValue(instId, out f) && f.BaseWidth > 0 && f.BaseHeight > 0)
+                                {
+                                    f.Size = new Size(
+                                        (int)Math.Round(f.BaseWidth * target.scale),
+                                        (int)Math.Round(f.BaseHeight * target.scale));
+                                }
                             }
                             if (patch.ContainsKey("dualTimeCityId")) target.dualTimeCityId = Convert.ToString(patch["dualTimeCityId"]);
                             if (patch.ContainsKey("analogClockCityId")) target.analogClockCityId = Convert.ToString(patch["analogClockCityId"]);

@@ -58,8 +58,8 @@ function extractObservances() {
       holiday: match[5] === 'true',
     });
   }
-  if (items.length !== 133) {
-    throw new Error(`Expected 133 observances, extracted ${items.length}`);
+  if (items.length !== 135) {
+    throw new Error(`Expected 135 observances, extracted ${items.length}`);
   }
   return writeJson('observances.json', items);
 }
@@ -98,8 +98,8 @@ function extractTimeZones() {
       en: match[3],
     });
   }
-  if (items.length !== 27) {
-    throw new Error(`Expected 27 standard time zones, extracted ${items.length}`);
+  if (items.length !== 37) {
+    throw new Error(`Expected 37 standard time zones, extracted ${items.length}`);
   }
   return writeJson('timezones.json', items);
 }

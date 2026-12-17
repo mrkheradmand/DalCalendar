@@ -25,17 +25,17 @@ test('Phase 0 font and city assets exist and are non-empty', () => {
 
 test('Phase 0 observances.json matches ObservancesData.swift counts and categories', () => {
   const observances = readJson('data/observances.json');
-  assert.equal(observances.length, 133);
+  assert.equal(observances.length, 135);
 
   const byCategory = observances.reduce((acc, item) => {
     acc[item.category] = (acc[item.category] ?? 0) + 1;
     return acc;
   }, {});
   assert.deepEqual(byCategory, {
-    cultural: 77,
+    cultural: 78,
     religious: 49,
     professions: 1,
-    international: 6,
+    international: 7,
   });
 
   const validTypes = new Set([
@@ -63,9 +63,9 @@ test('Phase 0 colors.json and timezones.json match Swift constants', () => {
   assert.equal(new Set(colors.map((c) => c.id)).size, 20);
 
   const timezones = readJson('data/timezones.json');
-  assert.equal(timezones.length, 27);
+  assert.equal(timezones.length, 37);
   assert.equal(timezones[0].id, 'Asia/Tehran');
-  assert.equal(new Set(timezones.map((t) => t.id)).size, 27);
+  assert.equal(new Set(timezones.map((t) => t.id)).size, 37);
   for (const tz of timezones) {
     assert.doesNotThrow(() => new Intl.DateTimeFormat('en-US', { timeZone: tz.id }));
   }

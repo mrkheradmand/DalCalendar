@@ -39,7 +39,13 @@
       "weekdayDay",
       "weekdayMonthDay",
       "fullDate",
-      "bothCalendars"
+      "bothCalendars",
+      "usYearMonthDay",
+      "usMonthDay",
+      "usWeekdayMonthDay",
+      "ukDayMonthYear",
+      "isoYearMonthDay",
+      "caMonthDayYear"
     ],
     "decFirstMenuBarGregorian": [
       "1",
@@ -48,7 +54,13 @@
       "Tue 1",
       "Tue Dec 1",
       "Tue, Dec 1, 2026",
-      "Dec 1 · ۱۰ آذر"
+      "Dec 1 · Azar 10",
+      "12/01/2026",
+      "12/01",
+      "Tue, Dec 1",
+      "01/12/2026",
+      "2026-12-01",
+      "Dec 1, 2026"
     ],
     "decFirstMenuBarPersian": [
       "۱۰",
@@ -57,7 +69,13 @@
       "سه‌شنبه ۱۰",
       "سه‌شنبه ۱۰ آذر",
       "سه‌شنبه ۱۰ آذر ۱۴۰۵",
-      "۱۰ آذر · Dec 1"
+      "۱۰ آذر · ۱ Dec",
+      "۰۹/۱۰/۱۴۰۵",
+      "۰۹/۱۰",
+      "سه‌شنبه, آذر ۱۰",
+      "۱۰/۰۹/۱۴۰۵",
+      "۱۴۰۵-۰۹-۱۰",
+      "آذر ۱۰, ۱۴۰۵"
     ]
   },
   "officialObservancesChecks": [

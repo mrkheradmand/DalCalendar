@@ -8,7 +8,7 @@ import {
   DEFAULT_WIDGET_STYLE,
   exportEventsICS,
   fetchWeather,
-  formatMenuBarDate,
+  formatMenuBarDisplay,
   normalizeWidgetUIState,
   resetMonthOffsetState,
   resolveTimeZone,
@@ -116,9 +116,8 @@ export function installDalBridgeIfNeeded(): void {
       fa,
     });
 
-    const primary = options.persianPrimary ? 'persian' : 'gregorian';
     void rpc('setTrayTooltip', {
-      text: `DalCalendar · ${formatMenuBarDate(today, primary, options.menuBarDateFormat)}`,
+      text: `DalCalendar · ${formatMenuBarDisplay(options, fa)}`,
     });
 
     return {
@@ -185,7 +184,7 @@ export function installDalBridgeIfNeeded(): void {
         options.weatherProvider,
         city,
         keys[options.weatherProvider],
-        'DalCalendar/1.12.1',
+        'DalCalendar/1.16.1',
       );
       await writeJson('weather-cache.json', snap, true);
       return snap;
@@ -306,6 +305,7 @@ export function installDalBridgeIfNeeded(): void {
     removeWidget: (instanceId) => rpc('removeWidget', { instanceId }),
     updateWidgetInstance: (instanceId, patch) => rpc('updateWidgetInstance', { instanceId, patch }),
     showWidgetContextMenu: (instanceId) => rpc('showWidgetContextMenu', { instanceId }),
+    startResize: (instanceId, edge) => rpc('startResize', { instanceId, edge }),
 
     exportBackup: async () => {
       const s = await loadAllState();

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import calendarParity from '../core/fixtures/calendar-parity.json' with { type: 'json' };
 import {
+  availableMenuBarDateFormats,
   CivilDay,
   formatMenuBarDate,
   heading,
@@ -78,6 +79,12 @@ test('Grid, headings, year progress, today labels, and menu bar formats match Sw
     MENU_BAR_DATE_FORMATS.map((fmt) => formatMenuBarDate(decFirst, 'persian', fmt)),
     f.decFirstMenuBarPersian,
   );
+  // Gregorian month grid starts on Monday (weekday 2)
+  const gregGrid = decFirst.grid('gregorian');
+  assert.equal(gregGrid[0]!.parts('gregorian').weekday, 2);
+  assert.equal(gregGrid[1]!.iso, decFirst.iso);
+  assert.equal(availableMenuBarDateFormats('persian').length, 9);
+  assert.equal(availableMenuBarDateFormats('gregorian').length, 13);
 });
 
 test('Official 1404-1406 Iranian holidays, non-holiday observances, and fallback years match Swift', () => {

@@ -11,7 +11,13 @@ export type MenuBarDateFormat =
   | 'weekdayDay'
   | 'weekdayMonthDay'
   | 'fullDate'
-  | 'bothCalendars';
+  | 'bothCalendars'
+  | 'usYearMonthDay'
+  | 'usMonthDay'
+  | 'usWeekdayMonthDay'
+  | 'ukDayMonthYear'
+  | 'isoYearMonthDay'
+  | 'caMonthDayYear';
 
 export const MENU_BAR_DATE_FORMATS: readonly MenuBarDateFormat[] = [
   'day',
@@ -21,7 +27,24 @@ export const MENU_BAR_DATE_FORMATS: readonly MenuBarDateFormat[] = [
   'weekdayMonthDay',
   'fullDate',
   'bothCalendars',
+  'usYearMonthDay',
+  'usMonthDay',
+  'usWeekdayMonthDay',
+  'ukDayMonthYear',
+  'isoYearMonthDay',
+  'caMonthDayYear',
 ];
+
+export function availableMenuBarDateFormats(primary: CalendarKind): readonly MenuBarDateFormat[] {
+  if (primary !== 'persian') return MENU_BAR_DATE_FORMATS;
+  const hidden = new Set<MenuBarDateFormat>([
+    'usYearMonthDay',
+    'usWeekdayMonthDay',
+    'ukDayMonthYear',
+    'caMonthDayYear',
+  ]);
+  return MENU_BAR_DATE_FORMATS.filter((f) => !hidden.has(f));
+}
 
 export type OccasionCategory = 'cultural' | 'religious' | 'professions' | 'international';
 
@@ -345,7 +368,8 @@ export class CivilDay implements CivilDayData {
 
   grid(kind: CalendarKind): CivilDay[] {
     const first = this.monthStart(kind);
-    const lead = first.parts(kind).weekday % 7;
+    const wd = first.parts(kind).weekday;
+    const lead = kind === 'persian' ? wd % 7 : (wd + 5) % 7;
     const count = this.monthLength(kind);
     const totalCells = Math.floor((count + lead + 6) / 7) * 7;
     const cells: CivilDay[] = [];
@@ -405,44 +429,99 @@ export function subtitle(day: CivilDay, primary: CalendarKind): string {
   return `${names[a.month - 1]} - ${names[b.month - 1]} ${formatYear(b.year)}`;
 }
 
-function monthAndDay(date: CivilDay, calendar: CalendarKind): string {
-  const p = date.parts(calendar);
+const EN_PERSIAN_MONTHS = [
+  'Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar',
+  'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand',
+] as const;
+
+const EN_FULL_WEEKDAYS = [
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+] as const;
+
+function localizedDigits(ascii: string, persian: boolean): string {
+  if (!persian) return ascii;
+  return ascii.replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]!);
+}
+
+function localizedMonthName(month: number, calendar: CalendarKind, fa: boolean): string {
   if (calendar === 'persian') {
-    return `${digits(p.day)} ${PERSIAN_MONTHS[p.month - 1]}`;
+    return fa ? PERSIAN_MONTHS[month - 1]! : EN_PERSIAN_MONTHS[month - 1]!;
   }
-  return `${WESTERN_MONTHS[p.month - 1]} ${p.day}`;
+  return WESTERN_MONTHS[month - 1]!;
+}
+
+function monthAndDay(date: CivilDay, calendar: CalendarKind, fa: boolean): string {
+  const p = date.parts(calendar);
+  const d = fa ? digits(p.day) : String(p.day);
+  const m = localizedMonthName(p.month, calendar, fa);
+  return fa ? `${d} ${m}` : `${m} ${d}`;
 }
 
 export function formatMenuBarDate(
   date: CivilDay,
   primary: CalendarKind,
   format: MenuBarDateFormat,
+  persian?: boolean,
 ): string {
-  const persian = primary === 'persian';
+  const isPersianCal = primary === 'persian';
+  const fa = persian ?? isPersianCal;
   const parts = date.parts(primary);
-  const dayStr = persian ? digits(parts.day) : String(parts.day);
+  const dayStr = fa ? digits(parts.day) : String(parts.day);
 
   switch (format) {
     case 'day':
       return dayStr;
     case 'monthDay':
-      return monthAndDay(date, primary);
+      return monthAndDay(date, primary, fa);
     case 'yearMonthDay': {
       const ascii = `${String(parts.year).padStart(4, '0')}/${String(parts.month).padStart(2, '0')}/${String(parts.day).padStart(2, '0')}`;
-      return persian ? digits(Number(ascii.slice(0, 4))) + '/' + ascii.slice(5).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]!) : ascii;
+      return localizedDigits(ascii, fa);
     }
     case 'weekdayDay':
     case 'weekdayMonthDay': {
-      const weekdays = persian ? PERSIAN_WEEKDAYS : WESTERN_WEEKDAYS;
+      const weekdays = fa ? PERSIAN_WEEKDAYS : WESTERN_WEEKDAYS;
       const weekday = weekdays[parts.weekday - 1]!;
-      const detail = format === 'weekdayDay' ? dayStr : monthAndDay(date, primary);
+      const detail = format === 'weekdayDay' ? dayStr : monthAndDay(date, primary, fa);
       return `${weekday} ${detail}`;
     }
-    case 'fullDate':
-      return date.todayLabel(primary, 'en-US');
+    case 'fullDate': {
+      if (primary === 'persian' && !fa) {
+        const weekday = EN_FULL_WEEKDAYS[parts.weekday - 1]!;
+        const month = localizedMonthName(parts.month, 'persian', false);
+        return `${weekday} ${dayStr} ${month} ${parts.year}`;
+      }
+      return date.todayLabel(primary, fa ? 'fa-IR' : 'en-US');
+    }
     case 'bothCalendars': {
-      const secondary: CalendarKind = persian ? 'gregorian' : 'persian';
-      return `${monthAndDay(date, primary)} · ${monthAndDay(date, secondary)}`;
+      const secondary: CalendarKind = isPersianCal ? 'gregorian' : 'persian';
+      return `${monthAndDay(date, primary, fa)} · ${monthAndDay(date, secondary, fa)}`;
+    }
+    case 'usYearMonthDay': {
+      const ascii = `${String(parts.month).padStart(2, '0')}/${String(parts.day).padStart(2, '0')}/${String(parts.year).padStart(4, '0')}`;
+      return localizedDigits(ascii, fa);
+    }
+    case 'usMonthDay': {
+      const ascii = `${String(parts.month).padStart(2, '0')}/${String(parts.day).padStart(2, '0')}`;
+      return localizedDigits(ascii, fa);
+    }
+    case 'usWeekdayMonthDay': {
+      const weekdays = fa ? PERSIAN_WEEKDAYS : WESTERN_WEEKDAYS;
+      const weekday = weekdays[parts.weekday - 1]!;
+      const month = localizedMonthName(parts.month, primary, fa);
+      return `${weekday}, ${month} ${dayStr}`;
+    }
+    case 'ukDayMonthYear': {
+      const ascii = `${String(parts.day).padStart(2, '0')}/${String(parts.month).padStart(2, '0')}/${String(parts.year).padStart(4, '0')}`;
+      return localizedDigits(ascii, fa);
+    }
+    case 'isoYearMonthDay': {
+      const ascii = `${String(parts.year).padStart(4, '0')}-${String(parts.month).padStart(2, '0')}-${String(parts.day).padStart(2, '0')}`;
+      return localizedDigits(ascii, fa);
+    }
+    case 'caMonthDayYear': {
+      const month = localizedMonthName(parts.month, primary, fa);
+      const yearStr = fa ? digits(parts.year) : String(parts.year);
+      return `${month} ${dayStr}, ${yearStr}`;
     }
   }
 }

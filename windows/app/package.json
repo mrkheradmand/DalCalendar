@@ -1,6 +1,6 @@
 {
   "name": "dalcalendar-windows-app",
-  "version": "1.12.1",
+  "version": "1.16.1",
   "description": "DalCalendar Windows Desktop Widgets and System Tray Calendar",
   "main": "dist-electron/main.cjs",
   "author": "DalCalendar Contributors",

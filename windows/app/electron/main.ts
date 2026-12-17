@@ -26,7 +26,7 @@ import {
   DEFAULT_WIDGET_STYLE,
   exportEventsICS,
   fetchWeather,
-  formatMenuBarDate,
+  formatMenuBarDisplay,
   normalizeWidgetUIState,
   parseDeepLinkURL,
   resetMonthOffsetState,
@@ -49,13 +49,19 @@ import {
   defaultWindowsDataDir,
 } from '../../core/src/storage.ts';
 import { ensureAppIcons } from './icons.ts';
-import { getWidgetCatalogEntry, WIDGET_FAMILY_DIMENSIONS } from '../src/shared/widgetCatalog.ts';
+import {
+  clampWidgetScale,
+  getWidgetCatalogEntry,
+  scaledWidgetDimensions,
+  WIDGET_FAMILY_DIMENSIONS,
+} from '../src/shared/widgetCatalog.ts';
 
 export interface PlacedWidgetInstance {
   instanceId: string;
   kind: string;
   x: number;
   y: number;
+  scale?: number;
   locked: boolean;
   alwaysOnTop: boolean;
   dualTimeCityId: string;
@@ -219,9 +225,7 @@ function broadcastState(): void {
 
 function refreshTrayTooltip(): void {
   if (!tray) return;
-  const today = currentToday();
-  const primary = options.persianPrimary ? 'persian' : 'gregorian';
-  const label = formatMenuBarDate(today, primary, options.menuBarDateFormat);
+  const label = formatMenuBarDisplay(options, isPersianUI());
   tray.setToolTip(`DalCalendar · ${label}`);
 }
 
@@ -272,7 +276,8 @@ const preloadPath = path.join(__dirname, 'preload.cjs');
 function spawnWidgetWindow(instance: PlacedWidgetInstance): void {
   const entry = getWidgetCatalogEntry(instance.kind);
   if (!entry) return;
-  const dims = WIDGET_FAMILY_DIMENSIONS[entry.family];
+  const baseDims = WIDGET_FAMILY_DIMENSIONS[entry.family];
+  const dims = scaledWidgetDimensions(entry.family, instance.scale);
 
   const win = new BrowserWindow({
     width: dims.width,
@@ -281,7 +286,7 @@ function spawnWidgetWindow(instance: PlacedWidgetInstance): void {
     y: Math.round(instance.y),
     frame: false,
     transparent: true,
-    resizable: false,
+    resizable: !instance.locked,
     maximizable: false,
     minimizable: false,
     skipTaskbar: true,
@@ -295,6 +300,7 @@ function spawnWidgetWindow(instance: PlacedWidgetInstance): void {
     },
   });
 
+  win.setAspectRatio(baseDims.width / baseDims.height);
   win.loadURL(buildRouteURL('widget', { instanceId: instance.instanceId, kind: instance.kind }));
   win.on('moved', () => {
     if (win.isDestroyed()) return;
@@ -304,6 +310,16 @@ function spawnWidgetWindow(instance: PlacedWidgetInstance): void {
       target.x = x;
       target.y = y;
       saveLayout();
+    }
+  });
+  win.on('resized', () => {
+    if (win.isDestroyed()) return;
+    const [w] = win.getSize();
+    const target = widgetLayout.find((item) => item.instanceId === instance.instanceId);
+    if (target) {
+      target.scale = clampWidgetScale(w / baseDims.width);
+      saveLayout();
+      broadcastState();
     }
   });
   win.on('closed', () => {
@@ -530,6 +546,7 @@ function showWidgetContextMenu(instanceId: string): void {
       click: () => {
         inst.locked = !inst.locked;
         win?.setMovable(!inst.locked);
+        win?.setResizable(!inst.locked);
         saveLayout();
         broadcastState();
       },
@@ -541,6 +558,19 @@ function showWidgetContextMenu(instanceId: string): void {
       click: () => {
         inst.alwaysOnTop = !inst.alwaysOnTop;
         win?.setAlwaysOnTop(inst.alwaysOnTop);
+        saveLayout();
+        broadcastState();
+      },
+    },
+    {
+      label: fa ? 'بازنشانی اندازه' : 'Reset Size',
+      enabled: Math.abs(clampWidgetScale(inst.scale) - 1) > 0.01,
+      click: () => {
+        const entry = getWidgetCatalogEntry(inst.kind);
+        if (!entry) return;
+        const base = WIDGET_FAMILY_DIMENSIONS[entry.family];
+        inst.scale = 1;
+        win?.setSize(base.width, base.height);
         saveLayout();
         broadcastState();
       },
@@ -730,7 +760,18 @@ function registerIpcHandlers(): void {
     const win = widgetWindows.get(payload.instanceId);
     if (win && !win.isDestroyed()) {
       if (payload.patch.alwaysOnTop !== undefined) win.setAlwaysOnTop(target.alwaysOnTop);
-      if (payload.patch.locked !== undefined) win.setMovable(!target.locked);
+      if (payload.patch.locked !== undefined) {
+        win.setMovable(!target.locked);
+        win.setResizable(!target.locked);
+      }
+      if (payload.patch.scale !== undefined) {
+        const entry = getWidgetCatalogEntry(target.kind);
+        if (entry) {
+          const dims = scaledWidgetDimensions(entry.family, target.scale);
+          target.scale = dims.scale;
+          win.setSize(dims.width, dims.height);
+        }
+      }
     }
     broadcastState();
     return target;
@@ -738,6 +779,10 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('dal:show-widget-context-menu', (_e, instanceId: string) => {
     showWidgetContextMenu(instanceId);
+  });
+
+  ipcMain.handle('dal:start-resize', () => {
+    // Handled natively in standalone WinForms host; Electron uses native edge drag.
   });
 
   ipcMain.handle('dal:export-backup', async () => {

@@ -39,6 +39,8 @@ export const dalBridge = {
     ipcRenderer.invoke('dal:update-widget-instance', { instanceId, patch }),
   showWidgetContextMenu: (instanceId: string) =>
     ipcRenderer.invoke('dal:show-widget-context-menu', instanceId),
+  startResize: (instanceId: string, edge: string) =>
+    ipcRenderer.invoke('dal:start-resize', { instanceId, edge }),
   exportBackup: () =>
     ipcRenderer.invoke('dal:export-backup'),
   importBackup: () =>

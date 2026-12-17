@@ -11,6 +11,27 @@ export interface WidgetCatalogEntry {
   readonly configurableCities?: 'dualTime' | 'worldClocks' | 'analogClock';
 }
 
+export const WIDGET_MIN_SCALE = 0.65;
+export const WIDGET_MAX_SCALE = 2.5;
+
+export function clampWidgetScale(scale?: number): number {
+  if (scale === undefined || !Number.isFinite(scale) || scale <= 0) return 1;
+  return Math.round(Math.min(WIDGET_MAX_SCALE, Math.max(WIDGET_MIN_SCALE, scale)) * 1000) / 1000;
+}
+
+export function scaledWidgetDimensions(
+  family: WidgetFamily,
+  scale?: number,
+): { width: number; height: number; scale: number } {
+  const base = WIDGET_FAMILY_DIMENSIONS[family];
+  const s = clampWidgetScale(scale);
+  return {
+    width: Math.round(base.width * s),
+    height: Math.round(base.height * s),
+    scale: s,
+  };
+}
+
 export const WIDGET_FAMILY_DIMENSIONS: Record<WidgetFamily, { width: number; height: number; labelEn: string; labelFa: string }> = {
   small: { width: 184, height: 184, labelEn: 'Small (16)', labelFa: 'کوچک (۱۶)' },
   medium: { width: 382, height: 184, labelEn: 'Medium (8)', labelFa: 'متوسط (۸)' },

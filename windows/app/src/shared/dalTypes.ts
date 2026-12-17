@@ -7,11 +7,22 @@ import type {
   WidgetUIState,
 } from '@dal/core';
 
+export type WidgetResizeEdge =
+  | 'left'
+  | 'right'
+  | 'top'
+  | 'bottom'
+  | 'topLeft'
+  | 'topRight'
+  | 'bottomLeft'
+  | 'bottomRight';
+
 export interface PlacedWidgetInstance {
   instanceId: string;
   kind: string;
   x: number;
   y: number;
+  scale?: number;
   locked: boolean;
   alwaysOnTop: boolean;
   dualTimeCityId: string;
@@ -62,6 +73,7 @@ export interface DalBridgeAPI {
   removeWidget(instanceId: string): Promise<boolean>;
   updateWidgetInstance(instanceId: string, patch: Partial<PlacedWidgetInstance>): Promise<PlacedWidgetInstance | null>;
   showWidgetContextMenu(instanceId: string): Promise<void>;
+  startResize(instanceId: string, edge: WidgetResizeEdge): Promise<void>;
   exportBackup(): Promise<boolean>;
   importBackup(): Promise<{ ok: boolean; error?: string }>;
   exportTasksCsv(): Promise<boolean>;

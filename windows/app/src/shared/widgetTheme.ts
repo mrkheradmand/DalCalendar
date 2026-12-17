@@ -293,11 +293,20 @@ export const WidgetDateHelper = {
     return timeZoneOffsetLabel(timeZone, date);
   },
 
+  isPersianHoliday(day: CivilDay): boolean {
+    return day.parts('persian').weekday === 6 || occasions(day).some((o) => o.holiday);
+  },
+
+  isGregorianHoliday(day: CivilDay, snapshot: WidgetSnapshot): boolean {
+    return regionalHolidays(day, new Set(snapshot.regions)).length > 0;
+  },
+
   isDayHoliday(day: CivilDay, snapshot: WidgetSnapshot): boolean {
-    if (day.parts('persian').weekday === 6) return true; // Friday
-    if (occasions(day).some((o) => o.holiday)) return true;
-    if (regionalHolidays(day, new Set(snapshot.regions)).length > 0) return true;
-    return false;
+    return snapshot.persianPrimary ? this.isPersianHoliday(day) : this.isGregorianHoliday(day, snapshot);
+  },
+
+  isSecondaryDayHoliday(day: CivilDay, snapshot: WidgetSnapshot): boolean {
+    return snapshot.persianPrimary ? this.isGregorianHoliday(day, snapshot) : this.isPersianHoliday(day);
   },
 
   firstOccasionText(day: CivilDay, snapshot: WidgetSnapshot): string | null {

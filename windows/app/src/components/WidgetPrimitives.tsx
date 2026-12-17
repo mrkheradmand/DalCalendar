@@ -301,7 +301,7 @@ export const WidgetMonthGrid: React.FC<{
   const headers =
     primary === 'persian'
       ? ['ج', 'پ', 'چ', 'س', 'د', 'ی', 'ش']
-      : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
   const raw = monthAnchor.grid(primary);
   const rows: CivilDay[][] = [];
@@ -326,7 +326,7 @@ export const WidgetMonthGrid: React.FC<{
     >
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', textAlign: 'center' }}>
         {headers.map((h, idx) => {
-          const isWeekend = primary === 'persian' ? idx === 0 : idx === 0 || idx === 6;
+          const isWeekend = primary === 'persian' && idx === 0;
           return (
             <span
               key={idx}
@@ -359,6 +359,7 @@ export const WidgetMonthGrid: React.FC<{
             const isToday = day.equals(today);
             const isSelected = selectedDay ? day.equals(selectedDay) : false;
             const isHol = WidgetDateHelper.isDayHoliday(day, snapshot);
+            const isSecHol = WidgetDateHelper.isSecondaryDayHoliday(day, snapshot);
             const hasEv = snapshot.items.some((i) => i.kind === 'event' && CivilDay.fromJSON(i.day).equals(day));
             const hasTk = snapshot.items.some((i) => i.kind === 'task' && !i.done && CivilDay.fromJSON(i.day).equals(day));
             const isPast = strikePassedDays && inMonth && day.compareTo(today) < 0;
@@ -407,7 +408,7 @@ export const WidgetMonthGrid: React.FC<{
                     className="tabular-nums"
                     style={{
                       fontSize: 7.5,
-                      color: isSelected ? 'rgba(255,255,255,0.85)' : theme.textMuted,
+                      color: isSelected ? 'rgba(255,255,255,0.85)' : isSecHol ? theme.holiday : theme.textMuted,
                       lineHeight: 1,
                     }}
                   >

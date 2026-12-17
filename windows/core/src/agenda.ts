@@ -1,6 +1,8 @@
 import timezonesData from '../data/timezones.json' with { type: 'json' };
 import {
   CivilDay,
+  digits,
+  formatMenuBarDate,
   normalizeAsciiDigits,
   type CalendarKind,
   type CivilDayData,
@@ -205,6 +207,21 @@ export function itemOccurrenceOn(
     copy.startMs = zonedDateTimeMs(sourceDay, clock.hour, clock.minute, zone);
   }
   return copy;
+}
+
+export function itemOccurrenceDisplayedOn(
+  item: AgendaItem,
+  day: CivilDay,
+  timeZone: string,
+  defaultSkip: boolean,
+): AgendaItem | null {
+  if (!item.rule) return displayedDay(item, timeZone).equals(day) ? item : null;
+  const offsets = item.startMs === undefined ? [0] : [0, -1, 1];
+  for (const offset of offsets) {
+    const occ = itemOccurrenceOn(item, day.adding(offset), defaultSkip);
+    if (occ && displayedDay(occ, timeZone).equals(day)) return occ;
+  }
+  return null;
 }
 
 export function createAgendaItem(partial: {
@@ -490,11 +507,15 @@ export interface OptionsState {
   appearance: 'system' | 'light' | 'dark';
   persianPrimary: boolean;
   menuBarDateFormat: MenuBarDateFormat;
+  menuBarShowTime: boolean;
+  menuBarShowAMPM: boolean;
+  menuBarUse24HourTime: boolean;
   menuBarAgendaIndicator: string;
   countdownColor: CountdownColorId;
   darkCountdownCard: boolean;
   darkMonthGrid: boolean;
   keepPopupOpen: boolean;
+  crossOutPastDays: boolean;
   secondary: boolean;
   timeZoneID: string;
   names: boolean;
@@ -519,11 +540,15 @@ export function createDefaultOptions(): OptionsState {
     appearance: 'system',
     persianPrimary: true,
     menuBarDateFormat: 'day',
+    menuBarShowTime: false,
+    menuBarShowAMPM: false,
+    menuBarUse24HourTime: true,
     menuBarAgendaIndicator: 'doubleDot',
     countdownColor: 'cobalt',
     darkCountdownCard: false,
     darkMonthGrid: false,
     keepPopupOpen: true,
+    crossOutPastDays: false,
     secondary: true,
     timeZoneID: SYSTEM_TIMEZONE_ID,
     names: true,
@@ -574,11 +599,15 @@ export interface LocalBackup {
   us: boolean;
   ca: boolean;
   menuBarDateFormat?: MenuBarDateFormat;
+  menuBarShowTime?: boolean;
+  menuBarShowAMPM?: boolean;
+  menuBarUse24HourTime?: boolean;
   menuBarAgendaIndicator?: string;
   countdownColor?: CountdownColorId;
   darkCountdownCard?: boolean;
   darkMonthGrid?: boolean;
   keepPopupOpen?: boolean;
+  crossOutPastDays?: boolean;
   timeZoneID?: string;
   widgetStyle?: WidgetStyleConfig;
 }
@@ -616,11 +645,15 @@ export function applyLocalBackup(backup: LocalBackup, target: OptionsState): Opt
     persianPrimary: backup.persianPrimary,
     secondary: backup.secondary,
     menuBarDateFormat: backup.menuBarDateFormat ?? target.menuBarDateFormat,
+    menuBarShowTime: backup.menuBarShowTime ?? target.menuBarShowTime,
+    menuBarShowAMPM: backup.menuBarShowAMPM ?? target.menuBarShowAMPM,
+    menuBarUse24HourTime: backup.menuBarUse24HourTime ?? target.menuBarUse24HourTime,
     menuBarAgendaIndicator: backup.menuBarAgendaIndicator ?? target.menuBarAgendaIndicator,
     countdownColor: backup.countdownColor ?? target.countdownColor,
     darkCountdownCard: backup.darkCountdownCard ?? target.darkCountdownCard,
     darkMonthGrid: backup.darkMonthGrid ?? target.darkMonthGrid,
     keepPopupOpen: backup.keepPopupOpen ?? target.keepPopupOpen,
+    crossOutPastDays: backup.crossOutPastDays ?? target.crossOutPastDays,
     timeZoneID: backup.timeZoneID ?? (backup.tehran ? 'Asia/Tehran' : SYSTEM_TIMEZONE_ID),
     names: backup.names,
     religious: backup.religious,
@@ -681,6 +714,50 @@ export function exportEventsICS(items: readonly AgendaItem[], defaultSkip = fals
   }
   lines.push('END:VCALENDAR');
   return lines.join('\r\n');
+}
+
+export function formatMenuBarTime(
+  options: Pick<OptionsState, 'timeZoneID' | 'menuBarShowAMPM' | 'menuBarUse24HourTime'>,
+  fa: boolean,
+  now = new Date(),
+): string {
+  const tz = resolveTimeZone(options.timeZoneID);
+  const { hour, minute } = clockInZone(now.getTime(), tz);
+  const minStr = String(minute).padStart(2, '0');
+  let raw: string;
+  if (options.menuBarUse24HourTime) {
+    raw = `${String(hour).padStart(2, '0')}:${minStr}`;
+  } else if (options.menuBarShowAMPM) {
+    const h12 = hour % 12 === 0 ? 12 : hour % 12;
+    const ampm = fa ? (hour < 12 ? 'ق.ظ' : 'ب.ظ') : hour < 12 ? 'AM' : 'PM';
+    raw = `${h12}:${minStr} ${ampm}`;
+  } else {
+    const h12 = hour % 12 === 0 ? 12 : hour % 12;
+    raw = `${h12}:${minStr}`;
+  }
+  return fa ? raw.replace(/\d/g, (d) => digits(Number(d))) : raw;
+}
+
+export function formatMenuBarDisplay(
+  options: Pick<
+    OptionsState,
+    | 'persianPrimary'
+    | 'menuBarDateFormat'
+    | 'menuBarShowTime'
+    | 'menuBarShowAMPM'
+    | 'menuBarUse24HourTime'
+    | 'timeZoneID'
+  >,
+  fa: boolean,
+  now = new Date(),
+): string {
+  const tz = resolveTimeZone(options.timeZoneID);
+  const today = CivilDay.fromDate(now, tz);
+  const primary: CalendarKind = options.persianPrimary ? 'persian' : 'gregorian';
+  const datePart = formatMenuBarDate(today, primary, options.menuBarDateFormat, fa);
+  if (!options.menuBarShowTime) return datePart;
+  const timePart = formatMenuBarTime(options, fa, now);
+  return `\u2068${datePart}\u2069   \u2068${timePart}\u2069`;
 }
 
 export const FastTimeInput = {

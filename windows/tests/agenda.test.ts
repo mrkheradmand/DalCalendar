@@ -12,6 +12,7 @@ import {
   createDefaultOptions,
   exportEventsICS,
   FastTimeInput,
+  formatMenuBarDisplay,
   occasions,
   regionalHolidays,
   STANDARD_TIMEZONES,
@@ -135,8 +136,8 @@ test('Regional holidays, timezones, LocalBackup validation, and FastTimeInput ma
     }
   }
 
-  assert.equal(STANDARD_TIMEZONES.length, 27);
-  assert.equal(new Set(STANDARD_TIMEZONES.map((z) => z.id)).size, 27);
+  assert.equal(STANDARD_TIMEZONES.length, 37);
+  assert.equal(new Set(STANDARD_TIMEZONES.map((z) => z.id)).size, 37);
 
   const defaults = createDefaultOptions();
   const bv = agendaParity.backupValidationChecks;
@@ -190,4 +191,47 @@ test('Regional holidays, timezones, LocalBackup validation, and FastTimeInput ma
   assert.deepEqual(FastTimeInput.hourRows(true), ft.pmRows);
   for (const hc of ft.hourCases) assert.equal(FastTimeInput.parseHour(hc.input), hc.expected);
   for (const mc of ft.minuteCases) assert.equal(FastTimeInput.parseMinute(mc.input), mc.expected);
+});
+
+test('37 standard timezones and menu bar time/date display options work accurately', () => {
+  assert.equal(STANDARD_TIMEZONES.length, 37);
+  const sampleNow = new Date('2026-12-01T14:05:00.000Z');
+  const base = createDefaultOptions();
+
+  const dateOnly = formatMenuBarDisplay(
+    { ...base, persianPrimary: false, menuBarDateFormat: 'monthDay', menuBarShowTime: false },
+    false,
+    sampleNow,
+  );
+  assert.equal(dateOnly, 'Dec 1');
+
+  const time24 = formatMenuBarDisplay(
+    {
+      ...base,
+      persianPrimary: false,
+      menuBarDateFormat: 'monthDay',
+      menuBarShowTime: true,
+      menuBarUse24HourTime: true,
+      menuBarShowAMPM: true,
+      timeZoneID: 'UTC',
+    },
+    false,
+    sampleNow,
+  );
+  assert.equal(time24, '\u2068Dec 1\u2069   \u206814:05\u2069');
+
+  const time12NoAmPm = formatMenuBarDisplay(
+    {
+      ...base,
+      persianPrimary: false,
+      menuBarDateFormat: 'monthDay',
+      menuBarShowTime: true,
+      menuBarUse24HourTime: false,
+      menuBarShowAMPM: false,
+      timeZoneID: 'UTC',
+    },
+    false,
+    sampleNow,
+  );
+  assert.equal(time12NoAmPm, '\u2068Dec 1\u2069   \u20682:05\u2069');
 });

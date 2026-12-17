@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw, X } from 'lucide-react';
 import {
+  availableMenuBarDateFormats,
+  CivilDay,
   COUNTDOWN_COLORS,
   filterWeatherCities,
+  formatMenuBarDate,
+  resolveTimeZone,
   STANDARD_TIMEZONES,
   WEATHER_CITIES,
   type CountdownColorId,
@@ -153,15 +157,48 @@ export const SettingsView: React.FC<{
                 onChange={(e) => patchOptions({ menuBarDateFormat: e.target.value as MenuBarDateFormat })}
                 style={selectStyle(theme)}
               >
-                <option value="day">{fa ? 'فقط روز' : 'Day only'}</option>
-                <option value="monthDay">{fa ? 'ماه و روز' : 'Month and day'}</option>
-                <option value="yearMonthDay">YYYY/MM/DD</option>
-                <option value="weekdayDay">{fa ? 'روز هفته و روز' : 'Weekday & day'}</option>
-                <option value="weekdayMonthDay">{fa ? 'روز هفته و ماه و روز' : 'Weekday, month & day'}</option>
-                <option value="fullDate">{fa ? 'تاریخ کامل' : 'Full date'}</option>
-                <option value="bothCalendars">{fa ? 'هر دو تقویم' : 'Both calendars'}</option>
+                {(() => {
+                  const primary = options.persianPrimary ? 'persian' : 'gregorian';
+                  const today = CivilDay.fromDate(new Date(), resolveTimeZone(options.timeZoneID));
+                  const formats = availableMenuBarDateFormats(primary);
+                  const list = formats.includes(options.menuBarDateFormat)
+                    ? formats
+                    : [options.menuBarDateFormat, ...formats];
+                  return list.map((fmt) => (
+                    <option key={fmt} value={fmt}>
+                      {formatMenuBarDate(today, primary, fmt, fa)}
+                    </option>
+                  ));
+                })()}
               </select>
             </Row>
+            <Row label={fa ? 'نمایش ساعت در کنار تاریخ سینی سیستم' : 'Show time in tray tooltip'} theme={theme}>
+              <input
+                type="checkbox"
+                checked={options.menuBarShowTime}
+                onChange={(e) => patchOptions({ menuBarShowTime: e.target.checked })}
+              />
+            </Row>
+            {options.menuBarShowTime && (
+              <>
+                <Row label={fa ? 'ساعت ۲۴ ساعته' : 'Use 24-hour time'} theme={theme}>
+                  <input
+                    type="checkbox"
+                    checked={options.menuBarUse24HourTime}
+                    onChange={(e) => patchOptions({ menuBarUse24HourTime: e.target.checked })}
+                  />
+                </Row>
+                {!options.menuBarUse24HourTime && (
+                  <Row label={fa ? 'نمایش ق.ظ / ب.ظ' : 'Show AM / PM'} theme={theme}>
+                    <input
+                      type="checkbox"
+                      checked={options.menuBarShowAMPM}
+                      onChange={(e) => patchOptions({ menuBarShowAMPM: e.target.checked })}
+                    />
+                  </Row>
+                )}
+              </>
+            )}
             <Row label={fa ? 'باز ماندن پنجره هنگام کلیک بیرون' : 'Keep popup open when clicking outside'} theme={theme}>
               <input
                 type="checkbox"
@@ -223,6 +260,9 @@ export const SettingsView: React.FC<{
             </Row>
             <Row label={fa ? 'جدول ماه تیره در پنجره' : 'Dark month grid in popup'} theme={theme}>
               <input type="checkbox" checked={options.darkMonthGrid} onChange={(e) => patchOptions({ darkMonthGrid: e.target.checked })} />
+            </Row>
+            <Row label={fa ? 'خط زدن روزهای گذشته' : 'Cross out past days'} theme={theme}>
+              <input type="checkbox" checked={options.crossOutPastDays} onChange={(e) => patchOptions({ crossOutPastDays: e.target.checked })} />
             </Row>
             <Row label={fa ? 'نمایش نام مناسبت‌ها' : 'Show occasion names'} theme={theme}>
               <input type="checkbox" checked={options.names} onChange={(e) => patchOptions({ names: e.target.checked })} />

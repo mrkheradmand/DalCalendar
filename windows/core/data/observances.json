@@ -69,6 +69,17 @@
     "schedule": {
       "type": "solar",
       "month": 1,
+      "day": 6
+    },
+    "fa": "روز لباس اقوام ایران",
+    "en": "Iranian Ethnic Clothing Day",
+    "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "solar",
+      "month": 1,
       "day": 7
     },
     "fa": "روز هنرهای نمایشی",
@@ -985,6 +996,17 @@
     "fa": "روز دانشجو",
     "en": "University Students' Day",
     "category": "cultural",
+    "holiday": false
+  },
+  {
+    "schedule": {
+      "type": "gregorian",
+      "month": 12,
+      "day": 7
+    },
+    "fa": "روز جهانی هواپیمایی",
+    "en": "International Civil Aviation Day",
+    "category": "international",
     "holiday": false
   },
   {
