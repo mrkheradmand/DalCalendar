@@ -114,25 +114,22 @@ import Foundation
         let wapiSnap = try WeatherProvider.weatherAPI.parse(data: wapiJSON, city: city, now: now)
         precondition(wapiSnap.condition == .rain)
 
-        // 10. Header priority: update available strictly hides weather
+        // 10. Header badge visibility (independent of available updates)
         let freshSnap = WeatherSnapshot(
             cityID: city.id, provider: .openMeteo, temperatureCelsius: 22,
             windSpeedKmh: 10, isDay: true, condition: .clearDay, fetchedAt: now
         )
         precondition(WeatherService.shouldShowWeatherBadge(
-            availableUpdate: nil, weatherEnabled: true, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(600)
+            weatherEnabled: true, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(600)
         ) == true)
         precondition(WeatherService.shouldShowWeatherBadge(
-            availableUpdate: "1.6.0", weatherEnabled: true, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(600)
-        ) == false, "Update available must hide weather badge")
-        precondition(WeatherService.shouldShowWeatherBadge(
-            availableUpdate: nil, weatherEnabled: false, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(600)
+            weatherEnabled: false, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(600)
         ) == false)
         precondition(WeatherService.shouldShowWeatherBadge(
-            availableUpdate: nil, weatherEnabled: true, cityID: "london-gb", snapshot: freshSnap, now: now.addingTimeInterval(600)
+            weatherEnabled: true, cityID: "london-gb", snapshot: freshSnap, now: now.addingTimeInterval(600)
         ) == false)
         precondition(WeatherService.shouldShowWeatherBadge(
-            availableUpdate: nil, weatherEnabled: true, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(7 * 3600)
+            weatherEnabled: true, cityID: city.id, snapshot: freshSnap, now: now.addingTimeInterval(7 * 3600)
         ) == false, "Expired weather (>6h) should hide")
 
         // 11. LocalBackup round-trip & legacy compatibility (no API keys exported)
@@ -161,6 +158,6 @@ import Foundation
         try legacyBackup.validate()
         precondition(legacyBackup.weatherEnabled == nil && legacyBackup.weatherCity == nil)
 
-        print("Weather catalog, 5 API parsers, 6 conditions, update-priority hiding, and backup checks passed.")
+        print("Weather catalog, 5 API parsers, 6 conditions, visibility, and backup checks passed.")
     }
 }

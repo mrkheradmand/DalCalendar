@@ -1053,8 +1053,8 @@ struct WeatherPreferences: View {
             SettingsGroup(opt.t("نمایش آب‌وهوا", "Weather display")) {
                 Toggle(opt.t("نمایش آب‌وهوا در پنجرهٔ تقویم", "Show weather in calendar popup"), isOn: $opt.weatherEnabled)
                 Text(opt.t(
-                    "دمای شهر انتخاب‌شده و نماد وضعیت هوا در سمت چپ نوار بالای پنجرهٔ تقویم نمایش داده می‌شود. هنگام موجود بودن نسخهٔ جدید، آیکون به‌روزرسانی به‌صورت خودکار جایگزین آن می‌شود.",
-                    "Displays the selected city’s temperature and weather icon on the left side of the popup header. When an app update is available, the update icon automatically takes its place."
+                    "دمای شهر انتخاب‌شده و نماد وضعیت هوا در سمت چپ نوار بالای پنجرهٔ تقویم نمایش داده می‌شود. هنگام موجود بودن نسخهٔ جدید، آیکون به‌روزرسانی در کنار آن نمایش داده می‌شود.",
+                    "Displays the selected city’s temperature and weather icon on the left side of the popup header. When an app update is available, the update icon appears beside it."
                 ))
                 .font(vaz(12))
                 .foregroundStyle(.secondary)

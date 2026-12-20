@@ -2,6 +2,23 @@
 
 ---
 
+## 1.16.4 (build 96) — 2026-12-20
+
+### Added
+
+- No additions.
+
+### Modified
+
+- Disabled keyboard focus rings across the calendar popup and cleared initial button focus on open, preventing a system-colored border from appearing around the top date when macOS Keyboard Navigation or Full Keyboard Access is enabled.
+- Kept the weather badge visible in the calendar popup header when an app update is available, placing the update icon directly to the right of the weather badge.
+
+### Removed
+
+- No removals.
+
+---
+
 ## 1.16.3 (build 95) — 2026-12-14
 
 ### Added

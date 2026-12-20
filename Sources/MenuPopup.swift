@@ -174,6 +174,7 @@ private final class MenuPopupViewport: NSView {
         host.view.frame = CGRect(x:0,y:p.pointerHeight,width:frame.width,height:initial.height)
         viewport.addSubview(host.view)
         makeKeyAndOrderFront(nil)
+        makeFirstResponder(nil)
         registerEscape()
         installKeyMonitor()
         updateOutsideClickMonitors()
@@ -217,7 +218,10 @@ private final class MenuPopupViewport: NSView {
         let wasKey = panel.isKeyWindow
         searchPanel = nil
         panel.close()
-        if wasKey && isVisible { makeKey() }
+        if wasKey && isVisible {
+            makeKey()
+            makeFirstResponder(nil)
+        }
         updateOutsideClickMonitors()
     }
 

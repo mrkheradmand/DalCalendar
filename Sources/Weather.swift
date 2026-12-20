@@ -788,22 +788,20 @@ enum WeatherAPIKeyStore {
     }
 
     static func shouldShowWeatherBadge(
-        availableUpdate: String?,
         weatherEnabled: Bool,
         cityID: String,
         snapshot: WeatherSnapshot?,
         now: Date = Date()
     ) -> Bool {
-        guard availableUpdate == nil, weatherEnabled, let snapshot else { return false }
+        guard weatherEnabled, let snapshot else { return false }
         guard snapshot.cityID == cityID else { return false }
         let age = now.timeIntervalSince(snapshot.fetchedAt)
         return age >= -300 && age <= maxDisplayAgeSeconds
     }
 
-    func visibleSnapshot(for options: Options, availableUpdate: String?, now: Date = Date()) -> WeatherSnapshot? {
+    func visibleSnapshot(for options: Options, now: Date = Date()) -> WeatherSnapshot? {
         guard !options.checkpoint,
               Self.shouldShowWeatherBadge(
-                availableUpdate: availableUpdate,
                 weatherEnabled: options.weatherEnabled,
                 cityID: options.weatherCity.id,
                 snapshot: snapshot,

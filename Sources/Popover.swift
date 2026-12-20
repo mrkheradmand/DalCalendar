@@ -98,6 +98,7 @@ struct CalendarPanel: View {
         }
         .frame(width:358)
         .font(vaz(13))
+        .focusEffectDisabled()
         .environment(\.layoutDirection,opt.fa ? .rightToLeft : .leftToRight)
         .onReceive(Timer.publish(every:30,on:.main,in:.common).autoconnect()) { _ in refreshToday() }
         .onReceive(NotificationCenter.default.publisher(for:.dalCalendarGridKey)) { note in
@@ -124,61 +125,67 @@ struct CalendarPanel: View {
     }
     var header: some View {
         let date = today.todayLabel(primary,locale:Locale(identifier:opt.fa ? "fa_IR" : "en_US"))
+        let weatherSnapshot = weather.visibleSnapshot(for:opt)
+        let updateVersion = availableUpdate
+        let hasBothLeading = weatherSnapshot != nil && updateVersion != nil
         return ZStack {
             Button { selected = today } label:{
                 Text(opt.fa ? "امروز: " + date : "Today · " + date)
-                    .font(vaz(15)).lineLimit(1).padding(.horizontal,40).frame(maxWidth:.infinity)
+                    .font(vaz(15)).lineLimit(1).minimumScaleFactor(0.85)
+                    .padding(.horizontal,hasBothLeading ? 71 : 40).frame(maxWidth:.infinity)
                     .offset(y:2)
             }.buttonStyle(.plain).help(opt.t("بازگشت به امروز","Return to today"))
             HStack(spacing:0) {
-                if let version = availableUpdate {
-                    Button(action:updates) {
-                        Image(systemName:"arrow.down.circle.fill")
-                            .font(.system(size:13.5,weight:.semibold))
-                            .foregroundStyle(Color.accentColor)
-                            .frame(width:26,height:26)
-                            .background(Color.accentColor.opacity(0.13),in:RoundedRectangle(cornerRadius:8))
-                            .overlay(alignment:.topTrailing) {
-                                Circle()
-                                    .fill(Color.red)
-                                    .frame(width:7,height:7)
-                                    .overlay(Circle().stroke(colorScheme == .dark ? Color(white:0.14) : Color.white,lineWidth:1.2))
-                                    .offset(x:2,y:-2)
+                HStack(spacing:0) {
+                    if let snapshot = weatherSnapshot {
+                        Button {
+                            weather.refreshManually(enforceCooldown:true)
+                        } label:{
+                            VStack(spacing:-1.5) {
+                                Image(systemName:snapshot.condition.symbolName)
+                                    .font(.system(size:10,weight:.semibold))
+                                    .foregroundStyle(snapshot.condition.color(in:colorScheme))
+                                Text(opt.weatherUnit.shortTemperature(fromCelsius:snapshot.temperatureCelsius,persian:opt.fa))
+                                    .font(opt.fa ? vaz(9.5,bold:true) : .system(size:9.5,weight:.bold))
+                                    .monospacedDigit()
+                                    .foregroundStyle(.primary.opacity(0.88))
+                                    .offset(y:opt.fa ? 0.5 : 0)
                             }
+                            .frame(minWidth:28,maxWidth:32,minHeight:28,maxHeight:28)
+                            .opacity(weather.isRefreshing ? 0.65 : 1)
                             .frame(width:32,height:32)
                             .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.leading,5)
-                    .help(opt.t("نسخهٔ \(version) موجود است","Version \(version) is available"))
-                    .accessibilityLabel(opt.t("نسخهٔ جدید \(version) موجود است","Update available: version \(version)"))
-                } else if let snapshot = weather.visibleSnapshot(for:opt,availableUpdate:availableUpdate) {
-                    Button {
-                        weather.refreshManually(enforceCooldown:true)
-                    } label:{
-                        VStack(spacing:-1.5) {
-                            Image(systemName:snapshot.condition.symbolName)
-                                .font(.system(size:10,weight:.semibold))
-                                .foregroundStyle(snapshot.condition.color(in:colorScheme))
-                            Text(opt.weatherUnit.shortTemperature(fromCelsius:snapshot.temperatureCelsius,persian:opt.fa))
-                                .font(opt.fa ? vaz(9.5,bold:true) : .system(size:9.5,weight:.bold))
-                                .monospacedDigit()
-                                .foregroundStyle(.primary.opacity(0.88))
-                                .offset(y:opt.fa ? 0.5 : 0)
                         }
-                        .frame(minWidth:28,maxWidth:32,minHeight:28,maxHeight:28)
-                        .opacity(weather.isRefreshing ? 0.65 : 1)
-                        .frame(width:32,height:32)
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
+                        .help(weather.tooltipText(for:snapshot,options:opt))
+                        .accessibilityLabel(opt.t(
+                            "آب‌وهوای \(opt.weatherCity.cityName(persian:true))، \(snapshot.condition.title(persian:true))، \(opt.weatherUnit.fullTemperature(fromCelsius:snapshot.temperatureCelsius,persian:true))",
+                            "Weather in \(opt.weatherCity.cityName(persian:false)), \(snapshot.condition.title(persian:false)), \(opt.weatherUnit.fullTemperature(fromCelsius:snapshot.temperatureCelsius,persian:false))"
+                        ))
                     }
-                    .buttonStyle(.plain)
-                    .padding(.leading,5)
-                    .help(weather.tooltipText(for:snapshot,options:opt))
-                    .accessibilityLabel(opt.t(
-                        "آب‌وهوای \(opt.weatherCity.cityName(persian:true))، \(snapshot.condition.title(persian:true))، \(opt.weatherUnit.fullTemperature(fromCelsius:snapshot.temperatureCelsius,persian:true))",
-                        "Weather in \(opt.weatherCity.cityName(persian:false)), \(snapshot.condition.title(persian:false)), \(opt.weatherUnit.fullTemperature(fromCelsius:snapshot.temperatureCelsius,persian:false))"
-                    ))
+                    if let version = updateVersion {
+                        Button(action:updates) {
+                            Image(systemName:"arrow.down.circle.fill")
+                                .font(.system(size:13.5,weight:.semibold))
+                                .foregroundStyle(Color.accentColor)
+                                .frame(width:26,height:26)
+                                .background(Color.accentColor.opacity(0.13),in:RoundedRectangle(cornerRadius:8))
+                                .overlay(alignment:.topTrailing) {
+                                    Circle()
+                                        .fill(Color.red)
+                                        .frame(width:7,height:7)
+                                        .overlay(Circle().stroke(colorScheme == .dark ? Color(white:0.14) : Color.white,lineWidth:1.2))
+                                        .offset(x:2,y:-2)
+                                }
+                                .frame(width:32,height:32)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .help(opt.t("نسخهٔ \(version) موجود است","Version \(version) is available"))
+                        .accessibilityLabel(opt.t("نسخهٔ جدید \(version) موجود است","Update available: version \(version)"))
+                    }
                 }
+                .padding(.leading,5)
                 Spacer()
                 Button(action:search) {
                     Image(systemName:"magnifyingglass")
